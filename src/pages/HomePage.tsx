@@ -1,0 +1,371 @@
+import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  Layers3,
+  Mail,
+  Phone,
+  Printer,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+} from 'lucide-react'
+import { useApp } from '../context/AppContext'
+import { dictionaries } from '../data/dictionaries'
+import { MotionSection } from '../components/MotionSection'
+import { SectionHeading } from '../components/SectionHeading'
+import heroSceneImage from '../../photos/8.png'
+import foilAssortmentImage from '../../photos/1.png'
+import consumablesImage from '../../photos/6.png'
+import paperRollImage from '../../photos/14.png'
+import matteFilmImage from '../../photos/16.png'
+import glossFoilImage from '../../photos/12.png'
+import warehouseImage from '../../photos/warehouse.png'
+
+const serviceIcons = [Printer, Layers3, ShieldCheck, Truck, BadgeCheck, Printer, Layers3, ShieldCheck, Truck]
+
+const productImages = [
+  paperRollImage,
+  foilAssortmentImage,
+  consumablesImage,
+  glossFoilImage,
+  matteFilmImage,
+  warehouseImage,
+  paperRollImage,
+  foilAssortmentImage,
+  consumablesImage,
+  glossFoilImage,
+  matteFilmImage,
+  warehouseImage,
+]
+
+export function HomePage() {
+  const { locale } = useApp()
+  const content = dictionaries[locale]
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <>
+      {/* HERO */}
+      <MotionSection className="section-space grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="max-w-3xl">
+          <motion.div
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-white/82"
+            initial={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={reduceMotion ? undefined : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-accent" />
+            <span className="break-words">{content.hero.badge}</span>
+          </motion.div>
+
+          <h1 className="mt-6 text-[2.9rem] font-semibold leading-[0.94] tracking-[-0.055em] text-white min-[360px]:text-5xl sm:text-6xl md:text-7xl">
+            {content.hero.title[0]}
+            <br />
+            {content.hero.title[1]}
+            <br />
+            <span className="text-white/72">{content.hero.title[2]}</span>
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">{content.hero.subtitle}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="primary-button">
+              {content.hero.primaryCta}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/services" className="secondary-button">
+              {content.hero.secondaryCta}
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {content.hero.highlights.map(([title, text], index) => (
+              <motion.div
+                key={title}
+                className="glass-panel rounded-3xl px-5 py-5 hover-lift"
+                initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.08 * index, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="text-sm font-medium text-white">{title}</div>
+                <div className="mt-2 text-sm leading-6 text-muted">{text}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <motion.div
+          className="relative hidden lg:block"
+          initial={reduceMotion ? undefined : { opacity: 0, scale: 0.97, y: 22 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.22 }}
+          transition={reduceMotion ? undefined : { duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/4">
+            <img
+              src={heroSceneImage}
+              alt="Premium lamination film roll"
+              className="h-[540px] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <div className="glass-panel rounded-2xl px-5 py-4">
+                <div className="text-xs uppercase tracking-[0.22em] text-accent">
+                  {locale === 'ru' ? 'Ключевые категории' : locale === 'uz' ? 'Asosiy kategoriyalar' : 'Key categories'}
+                </div>
+                <div className="mt-3 space-y-2">
+                  {content.hero.highlights.map(([title]) => (
+                    <div key={title} className="flex items-center gap-2 text-sm text-white/84">
+                      <Check className="h-4 w-4 shrink-0 text-accent" />
+                      {title}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </MotionSection>
+
+      {/* ABOUT PREVIEW */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.05}>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <SectionHeading
+            label={content.about.label}
+            title={content.about.title}
+            description={content.about.description}
+          />
+          <div className="space-y-6">
+            <div className="glass-panel rounded-[2rem] p-6">
+              <div className="text-xs uppercase tracking-[0.22em] text-accent">{content.about.values.title}</div>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {content.about.values.items.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2 rounded-full border border-white/10 bg-white/6 px-4 py-2 text-sm font-medium text-white"
+                  >
+                    <BadgeCheck className="h-4 w-4 text-accent" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Link to="/about" className="secondary-button inline-flex">
+              {content.about.learnMore}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </MotionSection>
+
+      {/* STATS */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.07}>
+        <SectionHeading
+          label={content.stats.label}
+          title={content.stats.title}
+          center
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {content.stats.metrics.map((metric, index) => (
+            <motion.div
+              key={metric.label}
+              className="glass-panel rounded-[1.75rem] p-6 hover-lift"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 22 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.06 * index, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">{metric.value}</div>
+              <div className="mt-3 text-sm leading-6 text-muted">{metric.label}</div>
+            </motion.div>
+          ))}
+        </div>
+      </MotionSection>
+
+      {/* SERVICES PREVIEW */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.08}>
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            label={content.services.label}
+            title={content.services.title}
+            description={content.services.description}
+          />
+          <Link to="/services" className="secondary-button shrink-0 self-start sm:self-auto">
+            {content.services.viewAll}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {content.services.items.slice(0, 6).map((service, index) => {
+            const Icon = serviceIcons[index]
+            return (
+              <motion.div
+                key={service.name}
+                className="glass-panel group rounded-[1.75rem] p-6 hover-lift"
+                initial={reduceMotion ? undefined : { opacity: 0, y: 20 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.05 * index, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/20 bg-accent/10">
+                  <Icon className="h-5 w-5 text-accent" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-white">{service.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{service.description}</p>
+                <Link
+                  to="/contact"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent/80"
+                >
+                  {content.services.enquire}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </motion.div>
+            )
+          })}
+        </div>
+      </MotionSection>
+
+      {/* PRODUCTS PREVIEW */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.09}>
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            label={content.products.label}
+            title={content.products.title}
+            description={content.products.description}
+          />
+          <Link to="/products" className="secondary-button shrink-0 self-start sm:self-auto">
+            {content.products.viewAll}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {content.products.items.slice(0, 8).map((item, index) => (
+            <motion.div
+              key={item.name}
+              className="group overflow-hidden rounded-[1.5rem] border border-white/10"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={reduceMotion ? undefined : { duration: 0.5, delay: 0.04 * index, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="relative h-40 overflow-hidden bg-white/4">
+                <img
+                  src={productImages[index % productImages.length]}
+                  alt={item.name}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              </div>
+              <div className="p-3">
+                <div className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-accent">{item.category}</div>
+                <div className="mt-1 text-sm font-medium text-white">{item.name}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </MotionSection>
+
+      {/* BLOG PREVIEW */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.1}>
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            label={content.blog.label}
+            title={content.blog.title}
+            description={content.blog.description}
+          />
+          <Link to="/blog" className="secondary-button shrink-0 self-start sm:self-auto">
+            {content.blog.viewAll}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {content.blog.posts.map((post, index) => (
+            <motion.article
+              key={post.title}
+              className="glass-panel group overflow-hidden rounded-[1.75rem] hover-lift"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 20 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.07 * index, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="relative h-44 overflow-hidden bg-white/4">
+                <img
+                  src={productImages[(index + 3) % productImages.length]}
+                  alt={post.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+              <div className="p-5">
+                <div className="flex items-center gap-3 text-xs text-muted">
+                  <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-accent">{post.category}</span>
+                  <span>{post.date}</span>
+                </div>
+                <h3 className="mt-3 text-base font-semibold leading-snug text-white">{post.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted line-clamp-2">{post.excerpt}</p>
+                <Link
+                  to="/blog"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+                >
+                  {content.blog.readMore}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </MotionSection>
+
+      {/* CTA SECTION */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.11}>
+        <div className="glass-panel overflow-hidden rounded-[2rem]">
+          <div className="relative grid lg:grid-cols-[1fr_1.1fr]">
+            <div className="relative hidden overflow-hidden lg:block">
+              <img
+                src={warehouseImage}
+                alt="Warehouse"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/60" />
+            </div>
+
+            <div className="px-7 py-10 sm:px-10 sm:py-12">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs uppercase tracking-[0.22em] text-accent">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{content.ctaSection.label}</span>
+              </div>
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+                {content.ctaSection.title}
+              </h2>
+              <p className="mt-4 text-base leading-7 text-muted">
+                {content.ctaSection.description}
+              </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <div className="contact-chip">
+                  <Phone className="h-4 w-4 shrink-0 text-accent" />
+                  <span>{content.ctaSection.phone}</span>
+                </div>
+                <div className="contact-chip">
+                  <Mail className="h-4 w-4 shrink-0 text-accent" />
+                  <span>{content.ctaSection.email}</span>
+                </div>
+              </div>
+              <Link to="/contact" className="primary-button mt-6 inline-flex">
+                {locale === 'ru' ? 'Оставить заявку' : locale === 'uz' ? "So'rov qoldirish" : 'Leave a request'}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </MotionSection>
+    </>
+  )
+}
