@@ -84,6 +84,7 @@ type Dictionary = {
   metrics: { value: string; label: string }[]
   trustPoints: string[]
   fitFor: string[]
+  partnerGroups: { title: string; items: string[] }[]
   form: {
     title: string
     description: string
@@ -166,40 +167,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       cta: 'Связаться',
     },
     hero: {
-      badge: 'Поставщик материалов и расходников для полиграфии в Узбекистане',
-      title: ['Polygraph Business', 'поставщик для типографий', 'и упаковки'],
+      badge: 'Самоклейка, бумага, пленки и расходники для типографий',
+      title: ['Материалы для печати', 'упаковки', 'и этикетки'],
       subtitle:
-        'Polygraph Business — B2B-компания из Ташкента, которая поставляет материалы и расходные решения для типографий, упаковочных и печатных производств. Первый экран сайта сразу показывает, кто мы, с каким рынком работаем и какие товарные направления закрываем.',
+        'Поставляем самоклеящиеся материалы, бумагу, картон, ламинацию, фольгу, краски и химию для B2B-производств в Узбекистане.',
       primaryCta: 'Связаться с нами',
       secondaryCta: 'Смотреть каталог',
       highlights: [
         [
-          'Кто мы',
-          'Профильный B2B-поставщик бумаги, пленок, фольги, красок, химии и других материалов для полиграфического производства.',
+          'Самоклейка',
+          'Материалы для этикетки, стикеров и упаковки.',
         ],
         [
-          'Где работаем',
-          'Базируемся в Ташкенте и работаем по рынку Узбекистана с типографиями, упаковочными и печатными компаниями.',
+          'Бумага и картон',
+          'Листовые и рулонные позиции под печать.',
         ],
         [
-          'Что закрываем',
-          'Помогаем закупать ключевые позиции через одного профильного поставщика: от бумаги и ламинации до красок и химии.',
+          'Отделка',
+          'Пленки, фольга, краски, химия и расходники.',
         ],
       ],
-      statusLabel: 'company profile',
+      statusLabel: 'product focus',
       statusTitle: 'Polygraph Business',
-      statusChip: 'B2B supplier',
-      solutionTitle: 'Основные направления',
+      statusChip: 'B2B supply',
+      solutionTitle: 'Товары в фокусе',
       solutionItems: [
-        ['Бумага и основы', 'Самоклеящаяся бумага, мелованная бумага, картон'],
-        ['Ламинация и отделка', 'Пленки, soft touch, фольга для горячего тиснения'],
-        ['Печатные расходники', 'Краски, офсетная резина, смывки и химия'],
+        ['Самоклейка', 'Бумага и пленки для этикетки, стикеров, упаковки'],
+        ['Бумага и картон', 'Мелованная бумага, картон, листовые материалы'],
+        ['Расходники', 'Краски, офсетная резина, смывки и химия'],
       ],
-      launchLabel: 'На рынке',
-      launchValue: '2018',
-      launchText: 'Работаем с 15 марта 2018 года и фокусируемся на задачах типографий, упаковки и печатного производства.',
+      launchLabel: 'Ассортимент',
+      launchValue: '10+',
+      launchText: 'Ключевые товарные направления для типографий, упаковки и печати этикетки.',
       supplyTitle: 'Ключевые категории',
-      supplyItems: ['Бумага и картон', 'Ламинация и фольга', 'Краски, химия, расходники'],
+      supplyItems: ['Самоклеящиеся материалы', 'Ламинация и фольга', 'Краски, химия, расходники'],
     },
     section: {
       advantages: {
@@ -251,12 +252,12 @@ const dictionaries: Record<Locale, Dictionary> = {
     ],
     products: [
       {
-        eyebrow: 'Бумага и основы',
-        title: 'Бумага, картон и материалы для печати',
+        eyebrow: 'Самоклейка и основы',
+        title: 'Самоклеящиеся материалы, бумага и картон',
         description:
-          'Поставки базовых материалов для типографий и печатных производств: от самоклеящейся бумаги до мелованной бумаги и вспомогательных листовых материалов.',
+          'Основной акцент ассортимента: материалы для этикетки, стикеров, упаковки и регулярной печати.',
         points: [
-          'Самоклеящаяся бумага в разных форматах',
+          'Самоклеящаяся бумага и пленочные основы',
           'Мелованная бумага разной плотности',
           'Калиброванный картон и вспомогательные материалы',
         ],
@@ -302,6 +303,16 @@ const dictionaries: Record<Locale, Dictionary> = {
       'Рекламно-производственные компании',
       'Книжные, журнальные и календарные производства',
       'Отделы снабжения полиграфического бизнеса',
+    ],
+    partnerGroups: [
+      {
+        title: 'Бренды и заводы',
+        items: ['Заводы-производители материалов', 'Поставщики самоклейки и пленок', 'Производители фольги, красок и химии'],
+      },
+      {
+        title: 'Клиенты',
+        items: ['Типографии', 'Упаковочные производства', 'Производители этикетки и стикеров'],
+      },
     ],
     form: {
       title: 'Оставьте заявку на подбор материалов',
@@ -354,40 +365,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       cta: 'Bog‘lanish',
     },
     hero: {
-      badge: 'O‘zbekistonda poligrafiya uchun materiallar va sarf mahsulotlari yetkazib beruvchisi',
-      title: ['Polygraph Business', 'tipografiya uchun yetkazib beruvchi', 'va qadoqlash uchun'],
+      badge: 'Tipografiyalar uchun o‘z-o‘zidan yopishuvchi materiallar, qog‘oz, plyonka va sarflar',
+      title: ['Bosma materiallari', 'qadoqlash', 'va etiketka uchun'],
       subtitle:
-        'Polygraph Business — Toshkentdagi B2B kompaniya bo‘lib, tipografiyalar, qadoqlash va bosma ishlab chiqarishlar uchun materiallar hamda sarf yechimlarini yetkazib beradi. Birinchi ekran kompaniya kimligi, qaysi bozorda ishlashi va qaysi yo‘nalishlarni qamrab olishini darhol ko‘rsatadi.',
+        'O‘zbekistondagi B2B ishlab chiqarishlar uchun samokleyka, qog‘oz, karton, laminatsiya, folga, bo‘yoq va kimyo yetkazib beramiz.',
       primaryCta: 'Biz bilan bog‘laning',
       secondaryCta: 'Katalogni ko‘rish',
       highlights: [
         [
-          'Biz kimmiz',
-          'Qog‘oz, plyonka, folga, bo‘yoq, kimyo va boshqa poligrafik materiallar bo‘yicha ixtisoslashgan B2B yetkazib beruvchimiz.',
+          'Samokleyka',
+          'Etiketka, stiker va qadoqlash uchun materiallar.',
         ],
         [
-          'Qayerda ishlaymiz',
-          'Toshkentda joylashganmiz va O‘zbekiston bozorida tipografiyalar, qadoqlash hamda bosma kompaniyalar bilan ishlaymiz.',
+          'Qog‘oz va karton',
+          'Bosma uchun list va rulon pozitsiyalari.',
         ],
         [
-          'Nimani yopamiz',
-          'Qog‘oz va laminatsiyadan tortib bo‘yoq va kimyogacha bo‘lgan asosiy xarid pozitsiyalarini bitta yetkazib beruvchi orqali yopishga yordam beramiz.',
+          'Bezak va sarflar',
+          'Plyonka, folga, bo‘yoq, kimyo va sarf mahsulotlari.',
         ],
       ],
-      statusLabel: 'company profile',
+      statusLabel: 'product focus',
       statusTitle: 'Polygraph Business',
-      statusChip: 'B2B supplier',
-      solutionTitle: 'Asosiy yo‘nalishlar',
+      statusChip: 'B2B supply',
+      solutionTitle: 'Fokusdagi mahsulotlar',
       solutionItems: [
-        ['Qog‘oz va asoslar', 'O‘z-o‘zidan yopishuvchi qog‘oz, melovan qog‘oz, karton'],
-        ['Laminatsiya va bezak', 'Plyonkalar, soft touch, issiq tısma uchun folga'],
-        ['Bosma sarflari', 'Bo‘yoqlar, ofset rezina, yuvish va kimyo'],
+        ['Samokleyka', 'Etiketka, stiker va qadoqlash uchun qog‘oz hamda plyonkalar'],
+        ['Qog‘oz va karton', 'Melovan qog‘oz, karton, list materiallar'],
+        ['Sarflar', 'Bo‘yoqlar, ofset rezina, yuvish vositalari va kimyo'],
       ],
-      launchLabel: 'Bozorda',
-      launchValue: '2018',
-      launchText: '2018-yil 15-martdan beri tipografiya, qadoqlash va bosma ishlab chiqarish ehtiyojlariga fokus bilan ishlaymiz.',
+      launchLabel: 'Assortiment',
+      launchValue: '10+',
+      launchText: 'Tipografiya, qadoqlash va etiketka bosish uchun asosiy mahsulot yo‘nalishlari.',
       supplyTitle: 'Asosiy kategoriyalar',
-      supplyItems: ['Qog‘oz va karton', 'Laminatsiya va folga', 'Bo‘yoqlar, kimyo, sarf mahsulotlari'],
+      supplyItems: ['Samokleyka materiallari', 'Laminatsiya va folga', 'Bo‘yoqlar, kimyo, sarf mahsulotlari'],
     },
     section: {
       advantages: {
@@ -439,12 +450,12 @@ const dictionaries: Record<Locale, Dictionary> = {
     ],
     products: [
       {
-        eyebrow: 'Qog‘oz va asoslar',
-        title: 'Qog‘oz, karton va bosma uchun materiallar',
+        eyebrow: 'Samokleyka va asoslar',
+        title: 'O‘z-o‘zidan yopishuvchi materiallar, qog‘oz va karton',
         description:
-          'Tipografiyalar va bosma ishlab chiqarishlar uchun asosiy materiallar yetkazib beriladi: o‘z-o‘zidan yopishuvchi qog‘ozdan tortib melovan qog‘oz va yordamchi list materiallargacha.',
+          'Assortimentning asosiy urg‘usi: etiketka, stiker, qadoqlash va muntazam bosma uchun materiallar.',
         points: [
-          'Turli formatlarda o‘z-o‘zidan yopishuvchi qog‘oz',
+          'O‘z-o‘zidan yopishuvchi qog‘oz va plyonka asoslari',
           'Har xil zichlikdagi melovan qog‘oz',
           'Kalibrlangan karton va yordamchi materiallar',
         ],
@@ -490,6 +501,16 @@ const dictionaries: Record<Locale, Dictionary> = {
       'Reklama ishlab chiqarish kompaniyalari',
       'Kitob, jurnal va kalendar ishlab chiqarishlari',
       'Poligrafiya biznesi ta’minot bo‘limlari',
+    ],
+    partnerGroups: [
+      {
+        title: 'Brendlar va zavodlar',
+        items: ['Material ishlab chiqaruvchi zavodlar', 'Samokleyka va plyonka yetkazib beruvchilari', 'Folga, bo‘yoq va kimyo ishlab chiqaruvchilari'],
+      },
+      {
+        title: 'Mijozlar',
+        items: ['Tipografiyalar', 'Qadoqlash ishlab chiqarishlari', 'Etiketka va stiker ishlab chiqaruvchilari'],
+      },
     ],
     form: {
       title: 'Material tanlash uchun so‘rov qoldiring',
@@ -542,40 +563,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       cta: 'Contact us',
     },
     hero: {
-      badge: 'Supplier of print materials and consumables in Uzbekistan',
-      title: ['Polygraph Business', 'supplier for printing houses', 'and packaging'],
+      badge: 'Self-adhesive stock, paper, films, and consumables for printers',
+      title: ['Print materials', 'for packaging', 'and labels'],
       subtitle:
-        'Polygraph Business is a B2B company based in Tashkent, supplying materials and production consumables for printing houses, packaging plants, and print manufacturers. The hero section now works as a concise company profile, showing who we are, where we operate, and what product directions we cover.',
+        'We supply self-adhesive stock, paper, carton, lamination films, foil, inks, and chemistry for B2B production in Uzbekistan.',
       primaryCta: 'Contact us',
       secondaryCta: 'View catalog',
       highlights: [
         [
-          'Who we are',
-          'A focused B2B supplier of paper, films, foils, inks, chemistry, and other materials used in print production.',
+          'Self-adhesive',
+          'Materials for labels, stickers, and packaging.',
         ],
         [
-          'Where we work',
-          'Based in Tashkent and serving the Uzbekistan market for printing, packaging, and related manufacturing companies.',
+          'Paper and carton',
+          'Sheet and roll stock for print production.',
         ],
         [
-          'What we cover',
-          'We help clients source key procurement categories through one specialized supplier, from paper and lamination to inks and chemistry.',
+          'Finishing',
+          'Films, foil, inks, chemistry, and consumables.',
         ],
       ],
-      statusLabel: 'company profile',
+      statusLabel: 'product focus',
       statusTitle: 'Polygraph Business',
-      statusChip: 'B2B supplier',
-      solutionTitle: 'Core directions',
+      statusChip: 'B2B supply',
+      solutionTitle: 'Products in focus',
       solutionItems: [
-        ['Paper and base stock', 'Self-adhesive paper, coated paper, carton'],
-        ['Lamination and finishing', 'Films, soft touch, hot stamping foil'],
-        ['Print consumables', 'Inks, offset rubber, washes and chemistry'],
+        ['Self-adhesive', 'Paper and films for labels, stickers, packaging'],
+        ['Paper and carton', 'Coated paper, carton, sheet materials'],
+        ['Consumables', 'Inks, offset rubber, washes and chemistry'],
       ],
-      launchLabel: 'On the market',
-      launchValue: '2018',
-      launchText: 'Operating since March 15, 2018 with a focus on printing houses, packaging, and print production needs.',
+      launchLabel: 'Assortment',
+      launchValue: '10+',
+      launchText: 'Core product directions for printing houses, packaging, and label production.',
       supplyTitle: 'Key categories',
-      supplyItems: ['Paper and carton', 'Lamination and foil', 'Inks, chemistry, consumables'],
+      supplyItems: ['Self-adhesive materials', 'Lamination and foil', 'Inks, chemistry, consumables'],
     },
     section: {
       advantages: {
@@ -627,12 +648,12 @@ const dictionaries: Record<Locale, Dictionary> = {
     ],
     products: [
       {
-        eyebrow: 'Paper and stock',
-        title: 'Paper, carton, and print substrates',
+        eyebrow: 'Self-adhesive and stock',
+        title: 'Self-adhesive materials, paper, and carton',
         description:
-          'Supply of base materials for printing houses and print manufacturers: from self-adhesive paper to coated paper and auxiliary sheet materials.',
+          'The main product focus: materials for labels, stickers, packaging, and recurring print production.',
         points: [
-          'Self-adhesive paper in multiple formats',
+          'Self-adhesive paper and film substrates',
           'Coated paper in different weights',
           'Calibrated carton and auxiliary materials',
         ],
@@ -678,6 +699,16 @@ const dictionaries: Record<Locale, Dictionary> = {
       'Advertising production companies',
       'Book, magazine, and calendar production',
       'Procurement teams in print businesses',
+    ],
+    partnerGroups: [
+      {
+        title: 'Brands and factories',
+        items: ['Material manufacturing plants', 'Self-adhesive and film suppliers', 'Foil, ink, and chemistry producers'],
+      },
+      {
+        title: 'Clients',
+        items: ['Printing houses', 'Packaging manufacturers', 'Label and sticker producers'],
+      },
     ],
     form: {
       title: 'Leave a request for materials',
@@ -1499,6 +1530,22 @@ export default function App() {
                       : 'If you need a clear supplier profile for print, packaging, and production materials, this page helps you understand the company quickly and get in touch.'}
                 </p>
               </div>
+            </div>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {content.partnerGroups.map((group) => (
+                <div key={group.title} className="glass-panel rounded-[2rem] p-6 sm:p-7">
+                  <div className="text-sm uppercase tracking-[0.22em] text-muted">{group.title}</div>
+                  <div className="mt-5 grid gap-3">
+                    {group.items.map((item) => (
+                      <div key={item} className="partner-pill">
+                        <BadgeCheck className="h-4 w-4 text-accent" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </MotionSection>
 

@@ -830,6 +830,18 @@ html[data-theme='light'] .language-menu-item-active {
   color: var(--color-heading);
 }
 
+.partner-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--soft-surface-border);
+  border-radius: 1rem;
+  background: var(--soft-surface);
+  padding: 0.95rem 1rem;
+  color: var(--color-heading);
+  font-size: 0.95rem;
+}
+
 .field-shell {
   display: grid;
   gap: 0.7rem;
