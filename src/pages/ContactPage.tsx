@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { Check, Mail, MessageSquareText, Phone, Sparkles } from 'lucide-react'
+import { Check, Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
+
+const TELEGRAM_URL = 'https://t.me/John_3355'
+const WECHAT_URL = 'https://u.wechat.com/kJRHSluCmqmgmbVVUJROEW0?s=2'
 import { useApp } from '../context/AppContext'
 import { dictionaries } from '../data/dictionaries'
 import { MotionSection } from '../components/MotionSection'
@@ -91,31 +94,25 @@ export function ContactPage() {
               <p className="mt-3 text-sm leading-7 text-muted">{content.ctaSection.description}</p>
 
               <div className="mt-6 grid gap-3">
-                <div className="contact-chip">
+                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="contact-chip hover:border-accent/30 transition-colors">
                   <Phone className="h-4 w-4 shrink-0 text-accent" />
                   <span>{contact.phone}</span>
-                </div>
-                <div className="contact-chip">
+                </a>
+                <a href={`mailto:${contact.email}`} className="contact-chip hover:border-accent/30 transition-colors">
                   <Mail className="h-4 w-4 shrink-0 text-accent" />
-                  <span>{contact.email}</span>
-                </div>
+                  <span className="break-all">{contact.email}</span>
+                </a>
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="contact-chip hover:border-accent/30 transition-colors">
+                  <Send className="h-4 w-4 shrink-0 text-accent" />
+                  <span>Telegram: @John_3355</span>
+                </a>
+                <a href={WECHAT_URL} target="_blank" rel="noopener noreferrer" className="contact-chip hover:border-accent/30 transition-colors">
+                  <MessageSquareText className="h-4 w-4 shrink-0 text-accent" />
+                  <span>WeChat</span>
+                </a>
                 <div className="contact-chip">
-                  <Sparkles className="h-4 w-4 shrink-0 text-accent" />
+                  <MapPin className="h-4 w-4 shrink-0 text-accent" />
                   <span>{contact.address}</span>
-                </div>
-              </div>
-
-              <div className="mt-6 rounded-[1.5rem] border border-white/8 bg-black/20 p-4">
-                <div className="text-sm font-medium text-white">{contact.support}</div>
-                <div className="mt-3 grid gap-2">
-                  <div className="contact-status">
-                    <Check className={`h-4 w-4 ${telegramConfigured ? 'text-emerald-400' : 'text-accent'}`} />
-                    {telegramConfigured ? 'Telegram connected' : form.tgPending}
-                  </div>
-                  <div className="contact-status">
-                    <Check className={`h-4 w-4 ${emailConfigured ? 'text-emerald-400' : 'text-accent'}`} />
-                    {emailConfigured ? 'Email connected' : form.emailPending}
-                  </div>
                 </div>
               </div>
             </div>

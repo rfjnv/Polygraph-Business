@@ -272,9 +272,9 @@ const ru: Dictionary = {
     title: 'Свяжитесь с нами',
     description:
       'Оставьте заявку или свяжитесь напрямую удобным способом. Поможем подобрать материалы под задачи вашего производства.',
-    phone: 'Уточняется',
-    email: 'Уточняется',
-    address: 'Ташкент, Узбекистан',
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
+    address: 'Узбекистан, Ташкент, Мирабад, Савр 5',
     support: 'Оперативный ответ на запросы',
   },
   form: {
@@ -293,8 +293,8 @@ const ru: Dictionary = {
     placeholders: {
       name: 'Как к вам обращаться',
       company: 'Название компании',
-      phone: 'Уточняется',
-      email: 'Уточняется',
+      phone: '+998 89 947 33 55',
+      email: 'pbtrade.tashkent@gmail.com',
       quantity: 'Например: 20 листов / 5 рулонов / 10 кг',
       details: 'Опишите нужные материалы, объем, формат, плотность, сроки и любые дополнительные пожелания.',
     },
@@ -307,8 +307,8 @@ const ru: Dictionary = {
     channelsTitle: 'Каналы отправки',
     channelsDescription:
       'Форма уже подготовлена под реальную отправку. После получения ваших доступов будет подключен Telegram Bot API и email API.',
-    tgPending: 'Telegram / WhatsApp: уточняется',
-    emailPending: 'Email: уточняется',
+    tgPending: 'Telegram: @John_3355',
+    emailPending: 'Email: pbtrade.tashkent@gmail.com',
   },
   footer: {
     text: 'Polygraph Business — материалы, расходники и химия для полиграфического бизнеса.',
@@ -364,8 +364,8 @@ const ru: Dictionary = {
     title: 'Подберем материалы под ваши задачи и производство',
     description:
       'Если вам нужен надежный поставщик для типографии или упаковочного бизнеса, оставьте заявку. Поможем собрать нужные позиции, рассчитать стоимость и предложить удобный формат поставки.',
-    phone: 'Телефон: уточняется',
-    email: 'Email: уточняется',
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
   },
 }
 
@@ -520,9 +520,9 @@ const uz: Dictionary = {
     title: "Biz bilan bog'laning",
     description:
       "So'rov qoldiring yoki to'g'ridan-to'g'ri qulay usulda murojaat qiling. Ishlab chiqarishingiz uchun materiallarni tanlashga yordam beramiz.",
-    phone: 'Aniqlanadi',
-    email: 'Aniqlanadi',
-    address: "Toshkent, O'zbekiston",
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
+    address: "O'zbekiston, Toshkent, Mirabad, Savr 5",
     support: "So'rovlarga tezkor javob",
   },
   form: {
@@ -541,8 +541,8 @@ const uz: Dictionary = {
     placeholders: {
       name: 'Sizga qanday murojaat qilaylik',
       company: 'Kompaniya nomi',
-      phone: 'Aniqlanadi',
-      email: 'Aniqlanadi',
+      phone: '+998 89 947 33 55',
+      email: 'pbtrade.tashkent@gmail.com',
       quantity: 'Masalan: 20 varaq / 5 rulon / 10 kg',
       details: "Kerakli materiallar, hajm, format, zichlik, muddat va qo'shimcha istaklarni yozing.",
     },
@@ -555,8 +555,8 @@ const uz: Dictionary = {
     channelsTitle: 'Yuborish kanallari',
     channelsDescription:
       'Forma real yuborish uchun tayyor. Keyinroq Telegram Bot API va email API bilan integratsiya qilinadi.',
-    tgPending: 'Telegram / WhatsApp: aniqlanadi',
-    emailPending: 'Email: aniqlanadi',
+    tgPending: 'Telegram: @John_3355',
+    emailPending: 'Email: pbtrade.tashkent@gmail.com',
   },
   footer: {
     text: 'Polygraph Business — poligrafiya biznesi uchun materiallar, sarf mahsulotlari va kimyo.',
@@ -616,8 +616,8 @@ const uz: Dictionary = {
     title: 'Ishlab chiqarishingiz uchun mos materiallarni tanlab beramiz',
     description:
       "Agar sizga tipografiya yoki qadoqlash biznesi uchun ishonchli yetkazib beruvchi kerak bo'lsa, so'rov qoldiring.",
-    phone: 'Telefon: aniqlanadi',
-    email: 'Email: aniqlanadi',
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
   },
 }
 
@@ -772,9 +772,9 @@ const en: Dictionary = {
     title: 'Get in touch',
     description:
       'Leave a request or contact us directly in any convenient way. We will help select materials for your production.',
-    phone: 'To be confirmed',
-    email: 'To be confirmed',
-    address: 'Tashkent, Uzbekistan',
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
+    address: 'Uzbekistan, Tashkent, Mirabad, Savr 5',
     support: 'Fast response to enquiries',
   },
   form: {
@@ -793,8 +793,8 @@ const en: Dictionary = {
     placeholders: {
       name: 'How should we address you',
       company: 'Company name',
-      phone: 'To be confirmed',
-      email: 'To be confirmed',
+      phone: '+998 89 947 33 55',
+      email: 'pbtrade.tashkent@gmail.com',
       quantity: 'For example: 20 sheets / 5 rolls / 10 kg',
       details: 'Describe the required materials, quantity, format, gsm, deadline, and any extra notes.',
     },
@@ -807,8 +807,8 @@ const en: Dictionary = {
     channelsTitle: 'Delivery channels',
     channelsDescription:
       'The form is ready for real submission. Telegram Bot API and email API will be connected once credentials are provided.',
-    tgPending: 'Telegram / WhatsApp: to be confirmed',
-    emailPending: 'Email: to be confirmed',
+    tgPending: 'Telegram: @John_3355',
+    emailPending: 'Email: pbtrade.tashkent@gmail.com',
   },
   footer: {
     text: 'Polygraph Business — materials, consumables, and chemistry for the print business.',
@@ -860,8 +860,8 @@ const en: Dictionary = {
     title: 'We will match materials to your production needs',
     description:
       'If you need a reliable supplier for a printing house or packaging business, leave a request. We will help collect the right items and suggest a convenient supply format.',
-    phone: 'Phone: to be confirmed',
-    email: 'Email: to be confirmed',
+    phone: '+998 89 947 33 55',
+    email: 'pbtrade.tashkent@gmail.com',
   },
 }
 

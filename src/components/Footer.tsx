@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Check } from 'lucide-react'
+import { Check, Send } from 'lucide-react'
+
+const TELEGRAM_URL = 'https://t.me/John_3355'
 import { useApp } from '../context/AppContext'
 import { dictionaries } from '../data/dictionaries'
 
@@ -65,8 +67,12 @@ export function Footer() {
         <div>
           <div className="text-xs uppercase tracking-[0.22em] text-muted">{content.footer.contactLabel}</div>
           <div className="mt-4 grid gap-2 text-xs">
-            <span>{content.ctaSection.phone}</span>
-            <span>{content.ctaSection.email}</span>
+            <a href={`tel:${content.ctaSection.phone.replace(/\s/g, '')}`} className="transition-colors hover:text-white">{content.ctaSection.phone}</a>
+            <a href={`mailto:${content.ctaSection.email}`} className="transition-colors hover:text-white break-all">{content.ctaSection.email}</a>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+              <Send className="h-3 w-3 text-accent shrink-0" />
+              @John_3355
+            </a>
             <span>{content.contact.address}</span>
           </div>
         </div>
