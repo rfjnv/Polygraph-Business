@@ -21,15 +21,6 @@ export function getSupabase(): SupabaseClient | null {
   return client
 }
 
-/** @deprecated Prefer getSupabase() — throws if env vars are missing */
-export const supabase = (() => {
-  const c = getSupabase()
-  if (!c) {
-    return createClient(url ?? '', anonKey ?? '')
-  }
-  return c
-})()
-
 export type ContentRow = {
   id?: string
   locale: string
