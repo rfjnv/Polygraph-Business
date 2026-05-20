@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { AppProvider, useApp } from './context/AppContext'
 import { dictionaries } from './data/dictionaries'
@@ -27,6 +27,33 @@ function MetaUpdater() {
     if (tag) tag.setAttribute('content', content.meta.description)
   }, [locale])
   return null
+}
+
+function AnimatedRoutes() {
+  const location = useLocation()
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+        transition={reduceMotion ? undefined : { duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  )
 }
 
 function Layout() {
@@ -84,15 +111,7 @@ function Layout() {
       <div className="container-shell relative z-10">
         <Header />
         <main className="pb-10">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/products" element={<ProductsPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<HomePage />} />
-          </Routes>
+          <AnimatedRoutes />
         </main>
         <Footer />
       </div>

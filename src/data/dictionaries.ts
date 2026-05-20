@@ -152,7 +152,7 @@ const ru: Dictionary = {
   },
   about: {
     label: 'О компании',
-    title: 'Специализированный поставщик для полиграфии с 2018 года',
+    title: 'Специализированный поставщик для полиграфии с 2006 года',
     description:
       'Polygraph Business — профильный B2B-поставщик материалов и расходников для полиграфии, упаковки и смежных производств в Узбекистане. Работаем с типографиями, производствами упаковки, компаниями по печати этикетки и стикеров.',
     learnMore: 'Подробнее о компании',
@@ -165,7 +165,7 @@ const ru: Dictionary = {
     label: 'В цифрах',
     title: 'Компания в цифрах',
     metrics: [
-      { value: '2018', label: 'работаем на рынке с 15 марта 2018 года' },
+      { value: '2006', label: 'работаем на рынке с 2006 года' },
       { value: '10+', label: 'ключевых товарных направлений в ассортименте' },
       { value: 'B2B', label: 'фокус на типографии, упаковку и производственные компании' },
       { value: 'UZ', label: 'работаем из Ташкента по рынку Узбекистана' },
@@ -399,7 +399,7 @@ const uz: Dictionary = {
   },
   about: {
     label: 'Kompaniya haqida',
-    title: '2018-yildan poligrafiya uchun ixtisoslashgan yetkazib beruvchi',
+    title: '2006-yildan poligrafiya uchun ixtisoslashgan yetkazib beruvchi',
     description:
       "Polygraph Business — O'zbekistonda poligrafiya, qadoqlash va unga yaqin ishlab chiqarishlar uchun materiallar hamda sarf mahsulotlari yetkazib beruvchi B2B kompaniya.",
     learnMore: "Kompaniya haqida ko'proq",
@@ -412,7 +412,7 @@ const uz: Dictionary = {
     label: 'Raqamlarda',
     title: 'Kompaniya raqamlarda',
     metrics: [
-      { value: '2018', label: '2018-yil 15-martdan beri bozorda' },
+      { value: '2006', label: '2006-yildan beri bozorda' },
       { value: '10+', label: "assortimentdagi asosiy yo'nalishlar" },
       { value: 'B2B', label: 'tipografiya, qadoqlash va ishlab chiqarish kompaniyalariga fokus' },
       { value: 'UZ', label: "Toshkentdan turib O'zbekiston bozorida ishlaymiz" },
@@ -651,7 +651,7 @@ const en: Dictionary = {
   },
   about: {
     label: 'About company',
-    title: 'Specialized print supplier since 2018',
+    title: 'Specialized print supplier since 2006',
     description:
       'Polygraph Business is a focused B2B supplier of materials and consumables for print, packaging, and related production businesses in Uzbekistan.',
     learnMore: 'Learn more about us',
@@ -664,7 +664,7 @@ const en: Dictionary = {
     label: 'By the numbers',
     title: 'Company by the numbers',
     metrics: [
-      { value: '2018', label: 'on the market since March 15, 2018' },
+      { value: '2006', label: 'on the market since 2006' },
       { value: '10+', label: 'core product directions in the assortment' },
       { value: 'B2B', label: 'focus on printing houses, packaging, and manufacturing companies' },
       { value: 'UZ', label: 'operating from Tashkent across the Uzbekistan market' },

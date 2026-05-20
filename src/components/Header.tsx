@@ -124,18 +124,20 @@ export function Header() {
             <ArrowRight className="h-4 w-4" />
           </Link>
 
-          <button
-            type="button"
-            className="theme-toggle lg:hidden"
-            onClick={() => setIsMobileMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="h-4 w-4 text-accent" />
-            ) : (
-              <Menu className="h-4 w-4 text-accent" />
-            )}
-          </button>
+          <div className="lg:hidden">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-4 w-4 text-accent" />
+              ) : (
+                <Menu className="h-4 w-4 text-accent" />
+              )}
+            </button>
+          </div>
         </div>
       </motion.div>
 

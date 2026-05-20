@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import { CountUp } from '../components/CountUp'
 import {
   ArrowRight,
   BadgeCheck,
@@ -63,14 +64,21 @@ export function HomePage() {
           </motion.div>
 
           <h1 className="mt-6 text-[2.9rem] font-semibold leading-[0.94] tracking-[-0.055em] text-white min-[360px]:text-5xl sm:text-6xl md:text-7xl">
-            {content.hero.title[0]}
-            <br />
-            {content.hero.title[1]}
-            <br />
-            <span className="text-white/72">{content.hero.title[2]}</span>
+            {content.hero.title.map((line, i) => (
+              <span key={i} className="block overflow-hidden">
+                <motion.span
+                  className={`block ${i === 2 ? 'text-white/72' : ''}`}
+                  initial={reduceMotion ? undefined : { y: '110%' }}
+                  animate={reduceMotion ? undefined : { y: 0 }}
+                  transition={reduceMotion ? undefined : { duration: 0.72, delay: 0.18 + 0.13 * i, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">{content.hero.subtitle}</p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted">{content.hero.subtitle}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="primary-button">
@@ -80,22 +88,6 @@ export function HomePage() {
             <Link to="/services" className="secondary-button">
               {content.hero.secondaryCta}
             </Link>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {content.hero.highlights.map(([title, text], index) => (
-              <motion.div
-                key={title}
-                className="glass-panel rounded-3xl px-5 py-5 hover-lift"
-                initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.08 * index, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="text-sm font-medium text-white">{title}</div>
-                <div className="mt-2 text-sm leading-6 text-muted">{text}</div>
-              </motion.div>
-            ))}
           </div>
         </div>
 
@@ -180,11 +172,61 @@ export function HomePage() {
               viewport={{ once: true }}
               transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.06 * index, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">{metric.value}</div>
+              <div className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl"><CountUp value={metric.value} /></div>
               <div className="mt-3 text-sm leading-6 text-muted">{metric.label}</div>
             </motion.div>
           ))}
         </div>
+      </MotionSection>
+
+      {/* CLIENTS STRIP */}
+      <MotionSection className="section-space border-t border-white/8" delay={0.075}>
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-muted">
+            {locale === 'ru' ? 'Нам доверяют' : locale === 'uz' ? 'Bizga ishonishadi' : 'Trusted by'}
+          </div>
+          <p className="mt-4 text-sm text-muted">
+            {locale === 'ru'
+              ? 'Работаем с типографиями, производствами упаковки и рекламными компаниями по всему Узбекистану'
+              : locale === 'uz'
+                ? "O'zbekiston bo'ylab matbaa, qadoqlash va reklama kompaniyalari bilan ishlaymiz"
+                : 'Working with print shops, packaging manufacturers and advertising companies across Uzbekistan'}
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="group relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-white/8 bg-white/3 p-4"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 14 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.07, borderColor: 'rgba(79,140,255,0.28)' }}
+              viewport={{ once: true }}
+              transition={reduceMotion ? undefined : {
+                opacity: { duration: 0.5, delay: 0.06 * i, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 0.5, delay: 0.06 * i, ease: [0.22, 1, 0.36, 1] },
+                scale: { type: 'spring', stiffness: 320, damping: 22 },
+                borderColor: { duration: 0.3 },
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/0 to-accent/0 transition-all duration-500 group-hover:from-accent/4 group-hover:to-accent/0" />
+              <img
+                src="/logo-for-applications.png"
+                alt="Client logo"
+                className="relative h-full w-full object-contain grayscale opacity-50 transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+              />
+            </motion.div>
+          ))}
+        </div>
+
+        <p className="mt-6 text-center text-sm text-muted/60 italic">
+          {locale === 'ru'
+            ? '✦ Здесь может быть ваша компания — свяжитесь с нами'
+            : locale === 'uz'
+              ? "✦ Bu yerda sizning kompaniyangiz bo'lishi mumkin — biz bilan bog'laning"
+              : '✦ Your company could be here — get in touch with us'}
+        </p>
       </MotionSection>
 
       {/* SERVICES PREVIEW */}

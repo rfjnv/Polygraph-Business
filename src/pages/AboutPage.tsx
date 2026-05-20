@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { dictionaries } from '../data/dictionaries'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
+import { CountUp } from '../components/CountUp'
 import warehouseImage from '../../photos/warehouse.png'
 import paperRollImage from '../../photos/14.png'
 
@@ -54,7 +55,7 @@ export function AboutPage() {
               viewport={{ once: true }}
               transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.06 * index, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">{metric.value}</div>
+              <div className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl"><CountUp value={metric.value} /></div>
               <div className="mt-3 text-sm leading-6 text-muted">{metric.label}</div>
             </motion.div>
           ))}
