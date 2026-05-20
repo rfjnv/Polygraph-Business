@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { supabase } from '../lib/supabase'
 import { Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
+import { saveInquiry } from '../lib/inquiries'
 import { MotionSection } from '../components/MotionSection'
 
 const TELEGRAM_URL = 'https://t.me/John_3355'
@@ -23,21 +23,7 @@ const TG_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined
 const TG_CHAT  = import.meta.env.VITE_TELEGRAM_CHAT_ID  as string | undefined
 const telegramConfigured = Boolean(TG_TOKEN && TG_CHAT)
 
-async function saveInquiry(data: ContactFormState) {
-  await supabase.from('inquiries').insert({
-    name: data.name,
-    company: data.company || null,
-    phone: data.phone || null,
-    email: data.email || null,
-    request_type: data.requestType,
-    quantity: data.quantity || null,
-    details: data.details,
-  })
-}
-
 async function submitRequest(data: ContactFormState) {
-  await saveInquiry(data)
-
   if (!telegramConfigured) throw new Error('MISSING_CONFIG')
 
   const lines = [
@@ -67,7 +53,7 @@ async function submitRequest(data: ContactFormState) {
 
 export function ContactPage() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
   const form = content.form
   const contact = content.contact
 
@@ -89,14 +75,23 @@ export function ContactPage() {
       !formState.name.trim() || !(formState.phone.trim() || formState.email.trim()) || !formState.details.trim()
     if (isMissingRequired) { setSubmitMessage(form.validation); return }
     setIsSubmitting(true)
-    try {
-      await submitRequest(formState)
-      setSubmitMessage(form.success)
-    } catch {
-      setSubmitMessage(form.missingConfig)
-    } finally {
-      setIsSubmitting(false)
+    let delivered = false
+    if (telegramConfigured) {
+      try {
+        await submitRequest(formState)
+        delivered = true
+      } catch {
+        /* Telegram failed; still try Supabase */
+      }
     }
+    try {
+      await saveInquiry(formState)
+      delivered = true
+    } catch {
+      /* Supabase optional when not configured */
+    }
+    setSubmitMessage(delivered ? form.success : form.missingConfig)
+    setIsSubmitting(false)
   }
 
   return (

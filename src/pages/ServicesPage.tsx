@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BadgeCheck, Layers3, Package, Palette, Printer, ShieldCheck, Sparkles, Truck, Wrench } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import type { LucideIcon } from 'lucide-react'
@@ -21,7 +21,7 @@ const serviceIcons: LucideIcon[] = [
 
 export function ServicesPage() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
   const reduceMotion = useReducedMotion()
 
   return (

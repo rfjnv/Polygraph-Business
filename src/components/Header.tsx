@@ -3,11 +3,11 @@ import { NavLink, Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { useApp, supportedLocales, localeNames } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
 
 export function Header() {
   const { locale, setLocale, theme, setTheme } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
   const [isLangOpen, setIsLangOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const reduceMotion = useReducedMotion()

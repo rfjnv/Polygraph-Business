@@ -1,34 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
+import { useProductImages } from '../hooks/useProductImages'
 import { MotionSection } from '../components/MotionSection'
-import foilAssortmentImage from '../../photos/1.png'
-import consumablesImage from '../../photos/6.png'
-import heroSceneImage from '../../photos/8.png'
-import glossFoilImage from '../../photos/12.png'
-import paperRollImage from '../../photos/14.png'
-import matteFilmImage from '../../photos/16.png'
-import warehouseImage from '../../photos/warehouse.png'
-
-const productImages = [
-  paperRollImage,
-  foilAssortmentImage,
-  consumablesImage,
-  glossFoilImage,
-  matteFilmImage,
-  warehouseImage,
-  heroSceneImage,
-  paperRollImage,
-  foilAssortmentImage,
-  consumablesImage,
-  glossFoilImage,
-  matteFilmImage,
-]
-
 export function ProductsPage() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
+  const productImages = useProductImages(locale)
   const reduceMotion = useReducedMotion()
 
   return (

@@ -14,37 +14,19 @@ import {
   Truck,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
+import { useProductImages } from '../hooks/useProductImages'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import heroSceneImage from '../../photos/8.png'
-import foilAssortmentImage from '../../photos/1.png'
-import consumablesImage from '../../photos/6.png'
-import paperRollImage from '../../photos/14.png'
-import matteFilmImage from '../../photos/16.png'
-import glossFoilImage from '../../photos/12.png'
 import warehouseImage from '../../photos/warehouse.png'
 
 const serviceIcons = [Printer, Layers3, ShieldCheck, Truck, BadgeCheck, Printer, Layers3, ShieldCheck, Truck]
 
-const productImages = [
-  paperRollImage,
-  foilAssortmentImage,
-  consumablesImage,
-  glossFoilImage,
-  matteFilmImage,
-  warehouseImage,
-  paperRollImage,
-  foilAssortmentImage,
-  consumablesImage,
-  glossFoilImage,
-  matteFilmImage,
-  warehouseImage,
-]
-
 export function HomePage() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
+  const productImages = useProductImages(locale)
   const reduceMotion = useReducedMotion()
 
   return (

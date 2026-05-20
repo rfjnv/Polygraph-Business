@@ -1,38 +1,16 @@
-import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
+import { useBlogImages } from '../hooks/useBlogImages'
 import { MotionSection } from '../components/MotionSection'
-import { supabase, type BlogPost } from '../lib/supabase'
-import foilAssortmentImage from '../../photos/1.png'
-import consumablesImage from '../../photos/6.png'
-import paperRollImage from '../../photos/14.png'
-
-const blogImages = [paperRollImage, foilAssortmentImage, consumablesImage]
-
-type PostItem = { category: string; date: string; title: string; excerpt: string }
 
 export function BlogPage() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
+  const blogImages = useBlogImages(locale)
   const reduceMotion = useReducedMotion()
-  const [posts, setPosts] = useState<PostItem[]>(content.blog.posts)
-
-  useEffect(() => {
-    setPosts(content.blog.posts)
-    supabase
-      .from('blog_posts')
-      .select('*')
-      .eq('locale', locale)
-      .eq('published', true)
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        if (data && data.length > 0) {
-          setPosts(data as BlogPost[])
-        }
-      })
-  }, [locale])
+  const posts = content.blog.posts
 
   return (
     <>

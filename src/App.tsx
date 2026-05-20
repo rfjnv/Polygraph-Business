@@ -1,9 +1,8 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { AdminApp } from './admin/AdminApp'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { AppProvider, useApp } from './context/AppContext'
-import { dictionaries } from './data/dictionaries'
+import { useContent } from './hooks/useContent'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { HomePage } from './pages/HomePage'
@@ -12,6 +11,7 @@ import { ServicesPage } from './pages/ServicesPage'
 import { ProductsPage } from './pages/ProductsPage'
 import { BlogPage } from './pages/BlogPage'
 import { ContactPage } from './pages/ContactPage'
+import { AdminApp } from './admin/AdminApp'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -21,12 +21,12 @@ function ScrollToTop() {
 
 function MetaUpdater() {
   const { locale } = useApp()
+  const { content } = useContent(locale)
   useEffect(() => {
-    const content = dictionaries[locale]
     document.title = content.meta.title
     const tag = document.querySelector('meta[name="description"]')
     if (tag) tag.setAttribute('content', content.meta.description)
-  }, [locale])
+  }, [locale, content.meta.title, content.meta.description])
   return null
 }
 
@@ -57,7 +57,7 @@ function AnimatedRoutes() {
   )
 }
 
-function Layout() {
+function PublicLayout() {
   const reduceMotion = useReducedMotion()
   const [isCursorGlowVisible, setIsCursorGlowVisible] = useState(false)
   const cursorX = useMotionValue(-320)
@@ -124,7 +124,7 @@ function AppRouter() {
   return (
     <Routes>
       <Route path="/admin/*" element={<AdminApp />} />
-      <Route path="*" element={<Layout />} />
+      <Route path="*" element={<PublicLayout />} />
     </Routes>
   )
 }

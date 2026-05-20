@@ -3,11 +3,11 @@ import { Check, Send } from 'lucide-react'
 
 const TELEGRAM_URL = 'https://t.me/John_3355'
 import { useApp } from '../context/AppContext'
-import { dictionaries } from '../data/dictionaries'
+import { useContent } from '../hooks/useContent'
 
 export function Footer() {
   const { locale } = useApp()
-  const content = dictionaries[locale]
+  const { content } = useContent(locale)
 
   const headerSubtitle =
     locale === 'ru'
