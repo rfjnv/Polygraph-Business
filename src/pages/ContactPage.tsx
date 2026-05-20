@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
-
-const TELEGRAM_URL = 'https://t.me/John_3355'
-const WECHAT_URL = 'https://u.wechat.com/kJRHSluCmqmgmbVVUJROEW0?s=2'
 import { useApp } from '../context/AppContext'
 import { dictionaries } from '../data/dictionaries'
 import { MotionSection } from '../components/MotionSection'
+
+const TELEGRAM_URL = 'https://t.me/John_3355'
+const WECHAT_URL = 'https://u.wechat.com/kJRHSluCmqmgmbVVUJROEW0?s=2'
 
 type ContactFormState = {
   name: string
@@ -18,12 +18,36 @@ type ContactFormState = {
   details: string
 }
 
-const telegramConfigured = Boolean(import.meta.env.VITE_TELEGRAM_BOT_TOKEN && import.meta.env.VITE_TELEGRAM_CHAT_ID)
-const emailConfigured = Boolean(import.meta.env.VITE_EMAIL_ENDPOINT || import.meta.env.VITE_EMAILJS_SERVICE_ID)
+const TG_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined
+const TG_CHAT  = import.meta.env.VITE_TELEGRAM_CHAT_ID  as string | undefined
+const telegramConfigured = Boolean(TG_TOKEN && TG_CHAT)
 
-async function submitRequest(_: ContactFormState) {
-  if (!telegramConfigured && !emailConfigured) throw new Error('MISSING_CONFIG')
-  return Promise.resolve()
+async function submitRequest(data: ContactFormState) {
+  if (!telegramConfigured) throw new Error('MISSING_CONFIG')
+
+  const lines = [
+    '📋 <b>Новая заявка с сайта</b>',
+    '',
+    `👤 <b>Имя:</b> ${data.name}`,
+    data.company ? `🏢 <b>Компания:</b> ${data.company}` : '',
+    data.phone   ? `📞 <b>Телефон:</b> ${data.phone}`   : '',
+    data.email   ? `✉️ <b>Email:</b> ${data.email}`     : '',
+    `📦 <b>Категория:</b> ${data.requestType}`,
+    data.quantity ? `⚖️ <b>Объём:</b> ${data.quantity}` : '',
+    '',
+    `📝 <b>Детали:</b>\n${data.details}`,
+  ].filter(Boolean).join('\n')
+
+  const res = await fetch(
+    `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: lines, parse_mode: 'HTML' }),
+    }
+  )
+
+  if (!res.ok) throw new Error('SEND_FAILED')
 }
 
 export function ContactPage() {
