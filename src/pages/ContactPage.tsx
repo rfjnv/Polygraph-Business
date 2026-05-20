@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Check, Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
+import { Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
 
 const TELEGRAM_URL = 'https://t.me/John_3355'
