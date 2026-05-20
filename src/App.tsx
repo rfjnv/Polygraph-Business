@@ -16,10 +16,12 @@ import {
   Globe,
   Layers3,
   Mail,
+  MapPin,
   MessageSquareText,
   Moon,
   Phone,
   Printer,
+  Send,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -335,8 +337,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       placeholders: {
         name: 'Как к вам обращаться',
         company: 'Название компании',
-        phone: 'Уточняется',
-        email: 'Уточняется',
+        phone: '+998 89 947 33 55',
+        email: 'pbtrade.tashkent@gmail.com',
         quantity: 'Например: 20 листов / 5 рулонов / 10 кг',
         details: 'Опишите нужные материалы, объем, формат, плотность, сроки и любые дополнительные пожелания.',
       },
@@ -531,12 +533,12 @@ const dictionaries: Record<Locale, Dictionary> = {
         details: 'Talab tafsilotlari',
       },
       placeholders: {
-        name: 'Sizga qanday murojaat qilaylik',
-        company: 'Kompaniya nomi',
-        phone: 'Aniqlanadi',
-        email: 'Aniqlanadi',
-        quantity: 'Masalan: 20 varaq / 5 rulon / 10 kg',
-        details: 'Kerakli materiallar, hajm, format, zichlik, muddat va qo‘shimcha istaklarni yozing.',
+        name: ‘Sizga qanday murojaat qilaylik’,
+        company: ‘Kompaniya nomi’,
+        phone: ‘+998 89 947 33 55’,
+        email: ‘pbtrade.tashkent@gmail.com’,
+        quantity: ‘Masalan: 20 varaq / 5 rulon / 10 kg’,
+        details: ‘Kerakli materiallar, hajm, format, zichlik, muddat va qo’shimcha istaklarni yozing.’,
       },
       options: ['Qog‘oz va karton', 'Laminatsiya va folga', 'Bo‘yoqlar va kimyo', 'To‘liq prays / konsultatsiya kerak'],
       submit: 'So‘rov yuborish',
@@ -731,8 +733,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       placeholders: {
         name: 'How should we address you',
         company: 'Company name',
-        phone: 'To be confirmed',
-        email: 'To be confirmed',
+        phone: '+998 89 947 33 55',
+        email: 'pbtrade.tashkent@gmail.com',
         quantity: 'For example: 20 sheets / 5 rolls / 10 kg',
         details: 'Describe the required materials, quantity, format, gsm, deadline, and any extra notes.',
       },
@@ -883,14 +885,17 @@ export default function App() {
   const smoothCursorX = useSpring(cursorX, { stiffness: 140, damping: 24, mass: 0.45 })
   const smoothCursorY = useSpring(cursorY, { stiffness: 140, damping: 24, mass: 0.45 })
   const headerSubtitle =
-    locale === 'ru'
-      ? 'Материалы, ламинация, фольга, краски и расходные материалы'
-      : locale === 'uz'
-        ? 'Materiallar, laminatsiya, folga, bo‘yoqlar va sarf mahsulotlari'
-        : 'Materials, lamination, foils, inks, and consumables'
-  const emailLabel = locale === 'ru' ? 'Email: уточняется' : locale === 'uz' ? 'Email: aniqlanadi' : 'Email: to be confirmed'
-  const phoneLabel =
-    locale === 'ru' ? 'Телефон: уточняется' : locale === 'uz' ? 'Telefon: aniqlanadi' : 'Phone: to be confirmed'
+    locale === ‘ru’
+      ? ‘Материалы, ламинация, фольга, краски и расходные материалы’
+      : locale === ‘uz’
+        ? ‘Materiallar, laminatsiya, folga, bo’yoqlar va sarf mahsulotlari’
+        : ‘Materials, lamination, foils, inks, and consumables’
+  const emailLabel = ‘pbtrade.tashkent@gmail.com’
+  const phoneLabel = ‘+998 89 947 33 55’
+  const addressLabel = locale === ‘ru’ ? ‘Мирабад, Савр 5, Ташкент’ : locale === ‘uz’ ? ‘Mirabad, Savr 5, Toshkent’ : ‘Mirabad, Savr 5, Tashkent’
+  const telegramHandle = ‘@John_3355’
+  const telegramUrl = ‘https://t.me/John_3355’
+  const wechatUrl = ‘https://u.wechat.com/kJRHSluCmqmgmbVVUJROEW0?s=2’
 
   useEffect(() => {
     window.localStorage.setItem('forma-print-locale', locale)
@@ -1565,13 +1570,25 @@ export default function App() {
                 </div>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                  <div className="contact-chip">
-                    <Mail className="h-4 w-4 text-accent" />
-                    <span>{emailLabel}</span>
-                  </div>
-                  <div className="contact-chip">
-                    <Phone className="h-4 w-4 text-accent" />
+                  <a href={`mailto:${emailLabel}`} className="contact-chip hover:border-accent/30 transition-colors">
+                    <Mail className="h-4 w-4 text-accent shrink-0" />
+                    <span className="break-all">{emailLabel}</span>
+                  </a>
+                  <a href={`tel:${phoneLabel.replace(/\s/g, '')}`} className="contact-chip hover:border-accent/30 transition-colors">
+                    <Phone className="h-4 w-4 text-accent shrink-0" />
                     <span>{phoneLabel}</span>
+                  </a>
+                  <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="contact-chip hover:border-accent/30 transition-colors">
+                    <Send className="h-4 w-4 text-accent shrink-0" />
+                    <span>{telegramHandle}</span>
+                  </a>
+                  <a href={wechatUrl} target="_blank" rel="noopener noreferrer" className="contact-chip hover:border-accent/30 transition-colors">
+                    <MessageSquareText className="h-4 w-4 text-accent shrink-0" />
+                    <span>WeChat</span>
+                  </a>
+                  <div className="contact-chip sm:col-span-2">
+                    <MapPin className="h-4 w-4 text-accent shrink-0" />
+                    <span>{addressLabel}</span>
                   </div>
                 </div>
               </div>
@@ -1690,17 +1707,26 @@ export default function App() {
                 </form>
 
                 <div className="mt-8 rounded-[1.5rem] border border-white/8 bg-black/20 p-5">
-                  <div className="text-sm font-medium text-white">{content.form.channelsTitle}</div>
-                  <p className="mt-2 text-sm leading-6 text-muted">{content.form.channelsDescription}</p>
+                  <div className="text-sm font-medium text-white">
+                    {locale === 'ru' ? 'Или напишите напрямую' : locale === 'uz' ? 'Yoki to'g'ridan-to'g'ri yozing' : 'Or reach us directly'}
+                  </div>
                   <div className="mt-4 grid gap-3">
-                    <div className="contact-status">
-                      <Check className={`h-4 w-4 ${telegramConfigured ? 'text-emerald-400' : 'text-accent'}`} />
-                      {telegramConfigured ? 'Telegram connected' : content.form.tgPending}
-                    </div>
-                    <div className="contact-status">
-                      <Check className={`h-4 w-4 ${emailConfigured ? 'text-emerald-400' : 'text-accent'}`} />
-                      {emailConfigured ? 'Email connected' : content.form.emailPending}
-                    </div>
+                    <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="contact-status hover:border-accent/30 transition-colors">
+                      <Send className="h-4 w-4 text-accent" />
+                      Telegram: {telegramHandle}
+                    </a>
+                    <a href={`mailto:${emailLabel}`} className="contact-status hover:border-accent/30 transition-colors">
+                      <Mail className="h-4 w-4 text-accent" />
+                      {emailLabel}
+                    </a>
+                    <a href={`tel:${phoneLabel.replace(/\s/g, '')}`} className="contact-status hover:border-accent/30 transition-colors">
+                      <Phone className="h-4 w-4 text-accent" />
+                      {phoneLabel}
+                    </a>
+                    <a href={wechatUrl} target="_blank" rel="noopener noreferrer" className="contact-status hover:border-accent/30 transition-colors">
+                      <MessageSquareText className="h-4 w-4 text-accent" />
+                      WeChat
+                    </a>
                   </div>
                 </div>
               </div>
@@ -1764,8 +1790,10 @@ export default function App() {
                 </a>
               </div>
               <div className="mt-6 grid gap-2 text-xs">
-                <span>{emailLabel}</span>
-                <span>{phoneLabel}</span>
+                <a href={`mailto:${emailLabel}`} className="transition-colors hover:text-white">{emailLabel}</a>
+                <a href={`tel:${phoneLabel.replace(/\s/g, '')}`} className="transition-colors hover:text-white">{phoneLabel}</a>
+                <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{telegramHandle}</a>
+                <span>{addressLabel}</span>
               </div>
             </div>
           </div>
