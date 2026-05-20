@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polygraph-business-v1'
+const CACHE_NAME = 'polygraph-business-v3'
 const APP_ASSETS = ['/', '/manifest.webmanifest', '/logo-for-applications.png']
 
 self.addEventListener('install', (event) => {
