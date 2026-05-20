@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { supabase } from '../lib/supabase'
 import { Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -22,7 +23,21 @@ const TG_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined
 const TG_CHAT  = import.meta.env.VITE_TELEGRAM_CHAT_ID  as string | undefined
 const telegramConfigured = Boolean(TG_TOKEN && TG_CHAT)
 
+async function saveInquiry(data: ContactFormState) {
+  await supabase.from('inquiries').insert({
+    name: data.name,
+    company: data.company || null,
+    phone: data.phone || null,
+    email: data.email || null,
+    request_type: data.requestType,
+    quantity: data.quantity || null,
+    details: data.details,
+  })
+}
+
 async function submitRequest(data: ContactFormState) {
+  await saveInquiry(data)
+
   if (!telegramConfigured) throw new Error('MISSING_CONFIG')
 
   const lines = [

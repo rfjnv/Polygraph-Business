@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { AdminApp } from './admin/AdminApp'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { AppProvider, useApp } from './context/AppContext'
@@ -119,11 +120,20 @@ function Layout() {
   )
 }
 
+function AppRouter() {
+  return (
+    <Routes>
+      <Route path="/admin/*" element={<AdminApp />} />
+      <Route path="*" element={<Layout />} />
+    </Routes>
+  )
+}
+
 export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <Layout />
+        <AppRouter />
       </BrowserRouter>
     </AppProvider>
   )

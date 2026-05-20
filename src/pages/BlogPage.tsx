@@ -1,18 +1,38 @@
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { dictionaries } from '../data/dictionaries'
 import { MotionSection } from '../components/MotionSection'
+import { supabase, type BlogPost } from '../lib/supabase'
 import foilAssortmentImage from '../../photos/1.png'
 import consumablesImage from '../../photos/6.png'
 import paperRollImage from '../../photos/14.png'
 
 const blogImages = [paperRollImage, foilAssortmentImage, consumablesImage]
 
+type PostItem = { category: string; date: string; title: string; excerpt: string }
+
 export function BlogPage() {
   const { locale } = useApp()
   const content = dictionaries[locale]
   const reduceMotion = useReducedMotion()
+  const [posts, setPosts] = useState<PostItem[]>(content.blog.posts)
+
+  useEffect(() => {
+    setPosts(content.blog.posts)
+    supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('locale', locale)
+      .eq('published', true)
+      .order('created_at', { ascending: false })
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          setPosts(data as BlogPost[])
+        }
+      })
+  }, [locale])
 
   return (
     <>
@@ -26,7 +46,7 @@ export function BlogPage() {
           <h1 className="mt-6 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl md:text-6xl">
             {content.blog.title}
           </h1>
-          <p className="mt-6 text-base leading-7 text-muted sm:text-lg max-w-2xl">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
             {content.blog.description}
           </p>
         </div>
@@ -35,7 +55,7 @@ export function BlogPage() {
       {/* BLOG POSTS */}
       <MotionSection className="section-space border-t border-white/8" delay={0.05}>
         <div className="grid gap-6 md:grid-cols-3">
-          {content.blog.posts.map((post, index) => (
+          {posts.map((post, index) => (
             <motion.article
               key={post.title}
               className="glass-panel group overflow-hidden rounded-[1.75rem] hover-lift"
