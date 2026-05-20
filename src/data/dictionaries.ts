@@ -272,7 +272,7 @@ const ru: Dictionary = {
     title: 'Свяжитесь с нами',
     description:
       'Оставьте заявку или свяжитесь напрямую удобным способом. Поможем подобрать материалы под задачи вашего производства.',
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
     address: 'Узбекистан, Ташкент, Мирабад, Савр 5',
     support: 'Оперативный ответ на запросы',
@@ -293,7 +293,7 @@ const ru: Dictionary = {
     placeholders: {
       name: 'Как к вам обращаться',
       company: 'Название компании',
-      phone: '+998 89 947 33 55',
+      phone: '+998 90 947 33 55',
       email: 'pbtrade.tashkent@gmail.com',
       quantity: 'Например: 20 листов / 5 рулонов / 10 кг',
       details: 'Опишите нужные материалы, объем, формат, плотность, сроки и любые дополнительные пожелания.',
@@ -364,7 +364,7 @@ const ru: Dictionary = {
     title: 'Подберем материалы под ваши задачи и производство',
     description:
       'Если вам нужен надежный поставщик для типографии или упаковочного бизнеса, оставьте заявку. Поможем собрать нужные позиции, рассчитать стоимость и предложить удобный формат поставки.',
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
   },
 }
@@ -520,7 +520,7 @@ const uz: Dictionary = {
     title: "Biz bilan bog'laning",
     description:
       "So'rov qoldiring yoki to'g'ridan-to'g'ri qulay usulda murojaat qiling. Ishlab chiqarishingiz uchun materiallarni tanlashga yordam beramiz.",
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
     address: "O'zbekiston, Toshkent, Mirabad, Savr 5",
     support: "So'rovlarga tezkor javob",
@@ -541,7 +541,7 @@ const uz: Dictionary = {
     placeholders: {
       name: 'Sizga qanday murojaat qilaylik',
       company: 'Kompaniya nomi',
-      phone: '+998 89 947 33 55',
+      phone: '+998 90 947 33 55',
       email: 'pbtrade.tashkent@gmail.com',
       quantity: 'Masalan: 20 varaq / 5 rulon / 10 kg',
       details: "Kerakli materiallar, hajm, format, zichlik, muddat va qo'shimcha istaklarni yozing.",
@@ -616,7 +616,7 @@ const uz: Dictionary = {
     title: 'Ishlab chiqarishingiz uchun mos materiallarni tanlab beramiz',
     description:
       "Agar sizga tipografiya yoki qadoqlash biznesi uchun ishonchli yetkazib beruvchi kerak bo'lsa, so'rov qoldiring.",
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
   },
 }
@@ -772,7 +772,7 @@ const en: Dictionary = {
     title: 'Get in touch',
     description:
       'Leave a request or contact us directly in any convenient way. We will help select materials for your production.',
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
     address: 'Uzbekistan, Tashkent, Mirabad, Savr 5',
     support: 'Fast response to enquiries',
@@ -793,7 +793,7 @@ const en: Dictionary = {
     placeholders: {
       name: 'How should we address you',
       company: 'Company name',
-      phone: '+998 89 947 33 55',
+      phone: '+998 90 947 33 55',
       email: 'pbtrade.tashkent@gmail.com',
       quantity: 'For example: 20 sheets / 5 rolls / 10 kg',
       details: 'Describe the required materials, quantity, format, gsm, deadline, and any extra notes.',
@@ -860,7 +860,7 @@ const en: Dictionary = {
     title: 'We will match materials to your production needs',
     description:
       'If you need a reliable supplier for a printing house or packaging business, leave a request. We will help collect the right items and suggest a convenient supply format.',
-    phone: '+998 89 947 33 55',
+    phone: '+998 90 947 33 55',
     email: 'pbtrade.tashkent@gmail.com',
   },
 }
