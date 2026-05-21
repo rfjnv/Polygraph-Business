@@ -51,7 +51,7 @@ export function SelectField({ value, onChange, options, label }: Props) {
                 className={`select-menu-item ${option === value ? 'select-menu-item-active' : ''}`}
               >
                 <span className="flex-1 text-left">{option}</span>
-                {option === value && <Check className="h-3.5 w-3.5 shrink-0 text-accent" />}
+                {option === value && <Check className="h-3.5 w-3.5 shrink-0 text-muted" />}
               </button>
             ))}
           </div>

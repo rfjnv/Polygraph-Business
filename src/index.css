@@ -978,14 +978,14 @@ html[data-theme='light'] .field-shell select option {
 }
 
 .select-menu-item:hover {
-  background: rgba(79, 140, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--color-heading);
 }
 
 .select-menu-item-active {
-  background: rgba(79, 140, 255, 0.12);
-  color: #4f8cff;
-  font-weight: 500;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-heading);
+  font-weight: 600;
 }
 
 html[data-theme='light'] .select-menu {
@@ -1001,7 +1001,12 @@ html[data-theme='light'] .select-menu-item {
 }
 
 html[data-theme='light'] .select-menu-item:hover {
-  background: rgba(79, 140, 255, 0.08);
+  background: rgba(15, 23, 42, 0.06);
+  color: rgba(15, 23, 42, 0.96);
+}
+
+html[data-theme='light'] .select-menu-item-active {
+  background: rgba(15, 23, 42, 0.07);
   color: rgba(15, 23, 42, 0.96);
 }
 
