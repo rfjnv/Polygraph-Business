@@ -1,5 +1,5 @@
 /** Bump when deploy must invalidate old caches */
-const CACHE_NAME = 'polygraph-business-v4'
+const CACHE_NAME = 'polygraph-business-v5'
 
 /** Only long-lived static files — never cache index.html or hashed /assets/ */
 const PRECACHE_URLS = ['/manifest.webmanifest', '/logo-for-applications.png']
