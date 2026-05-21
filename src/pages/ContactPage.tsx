@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Mail, MapPin, MessageSquareText, Phone, Send, Sparkles } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useContent } from '../hooks/useContent'
 import { saveInquiry } from '../lib/inquiries'
 import { MotionSection } from '../components/MotionSection'
+import { SelectField } from '../components/SelectField'
 
 const TELEGRAM_URL = 'https://t.me/John_3355'
 const WECHAT_URL = 'https://u.wechat.com/kJRHSluCmqmgmbVVUJROEW0?s=2'
@@ -66,6 +67,18 @@ export function ContactPage() {
     quantity: '',
     details: '',
   })
+
+  // Pre-fill from ?product=... param (coming from product detail page)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const product = params.get('product')
+    if (product) {
+      setFormState((s) => ({
+        ...s,
+        details: s.details || (locale === 'ru' ? `Интересует товар: ${product}` : locale === 'uz' ? `Mahsulot: ${product}` : `Product inquiry: ${product}`),
+      }))
+    }
+  }, [locale])
   const [submitMessage, setSubmitMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -205,17 +218,12 @@ export function ContactPage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="field-shell">
-                  <span>{form.fields.requestType}</span>
-                  <select
-                    value={formState.requestType}
-                    onChange={(e) => setFormState((s) => ({ ...s, requestType: e.target.value }))}
-                  >
-                    {form.options.map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
-                </label>
+                <SelectField
+                  label={form.fields.requestType}
+                  value={formState.requestType}
+                  onChange={(v) => setFormState((s) => ({ ...s, requestType: v }))}
+                  options={form.options}
+                />
                 <label className="field-shell">
                   <span>{form.fields.quantity}</span>
                   <input

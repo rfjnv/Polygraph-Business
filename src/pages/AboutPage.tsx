@@ -5,13 +5,18 @@ import { useContent } from '../hooks/useContent'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import { CountUp } from '../components/CountUp'
-import warehouseImage from '../../photos/warehouse.png'
-import paperRollImage from '../../photos/14.png'
+import warehouseDark from '../../photos/warehouse.png'
+import warehouseLight from '../../photos/warehouse-light.png'
+import paperRollDark from '../../photos/14.png'
+import paperRollLight from '../../photos/14-light.png'
+import { useThemedImage } from '../hooks/useThemedImage'
 
 export function AboutPage() {
   const { locale } = useApp()
   const { content } = useContent(locale)
   const reduceMotion = useReducedMotion()
+  const warehouseImage = useThemedImage(warehouseDark, warehouseLight)
+  const paperRollImage = useThemedImage(paperRollDark, paperRollLight)
 
   return (
     <>

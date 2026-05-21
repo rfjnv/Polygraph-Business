@@ -557,9 +557,9 @@ html[data-theme='light'] .cursor-glow {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.08);
   padding: 0.9rem;
   color: rgba(255, 255, 255, 0.84);
 }
@@ -847,12 +847,16 @@ html[data-theme='light'] .language-menu-item-active {
   gap: 0.7rem;
 }
 
-.field-shell span {
+.field-shell > span {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme='light'] .field-shell > span {
+  color: rgba(15, 23, 42, 0.65);
 }
 
 .field-shell input,
@@ -872,6 +876,16 @@ html[data-theme='light'] .language-menu-item-active {
   resize: vertical;
 }
 
+.field-shell select option {
+  background: #111827;
+  color: #f4f7fb;
+}
+
+html[data-theme='light'] .field-shell select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
 .field-shell input::placeholder,
 .field-shell textarea::placeholder {
   color: rgba(149, 160, 179, 0.72);
@@ -884,6 +898,114 @@ html[data-theme='light'] .language-menu-item-active {
   background: var(--field-bg-focus);
   box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.08);
 }
+
+/* ---- Custom SelectField (glass dropdown) ---- */
+.select-field {
+  position: relative;
+  z-index: 20;
+}
+
+.select-trigger {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  color: var(--field-text);
+  border-radius: 1rem;
+  padding: 0.95rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.45;
+  cursor: pointer;
+  backdrop-filter: blur(18px);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.select-trigger:focus {
+  outline: none;
+  border-color: rgba(79, 140, 255, 0.4);
+  background: var(--field-bg-focus);
+  box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.08);
+}
+
+.select-value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.45rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--field-border);
+  background: #111827;
+  box-shadow:
+    0 22px 56px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.select-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 247, 251, 0.86);
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.select-menu-item:hover {
+  background: rgba(79, 140, 255, 0.1);
+  color: var(--color-heading);
+}
+
+.select-menu-item-active {
+  background: rgba(79, 140, 255, 0.12);
+  color: #4f8cff;
+  font-weight: 500;
+}
+
+html[data-theme='light'] .select-menu {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  box-shadow:
+    0 18px 38px rgba(86, 106, 139, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='light'] .select-menu-item {
+  color: rgba(15, 23, 42, 0.8);
+}
+
+html[data-theme='light'] .select-menu-item:hover {
+  background: rgba(79, 140, 255, 0.08);
+  color: rgba(15, 23, 42, 0.96);
+}
+
+/* ---- /SelectField ---- */
 
 .contact-status {
   display: inline-flex;
@@ -1050,6 +1172,10 @@ html[data-theme='light'] .border-white\/12 {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
+html[data-theme='light'] .bg-white\/3 {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
 html[data-theme='light'] .bg-white\/4 {
   background-color: rgba(255, 255, 255, 0.58);
 }
@@ -1091,15 +1217,20 @@ html[data-theme='light'] .hero-stage-top,
 html[data-theme='light'] .material-stack-card,
 html[data-theme='light'] .procurement-card,
 html[data-theme='light'] .supply-row,
-html[data-theme='light'] .procurement-step,
 html[data-theme='light'] .footer-business-card {
   border-color: rgba(15, 23, 42, 0.08);
   background: rgba(255, 255, 255, 0.72);
 }
 
+html[data-theme='light'] .procurement-step {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.04);
+  color: rgba(15, 23, 42, 0.84);
+}
+
 html[data-theme='light'] .finish-copy h3,
 html[data-theme='light'] .supply-chain-copy h3 {
-  color: white;
+  color: var(--color-heading);
 }
 
 html[data-theme='light'] .supply-chain-visual {
@@ -1211,12 +1342,12 @@ html[data-theme='light'] .supply-chain-visual {
   }
 
   .supply-chain-panel {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1fr 1fr;
     align-items: stretch;
   }
 
   .supply-chain-copy {
-    padding: 2.2rem;
+    padding: 2rem;
   }
 }
 

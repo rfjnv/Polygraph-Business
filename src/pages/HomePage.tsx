@@ -18,8 +18,11 @@ import { useContent } from '../hooks/useContent'
 import { useProductImages } from '../hooks/useProductImages'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
-import heroSceneImage from '../../photos/8.png'
-import warehouseImage from '../../photos/warehouse.png'
+import heroSceneDark from '../../photos/8.png'
+import heroSceneLight from '../../photos/8-light.png'
+import warehouseDark from '../../photos/warehouse.png'
+import warehouseLight from '../../photos/warehouse-light.png'
+import { useThemedImage } from '../hooks/useThemedImage'
 
 const serviceIcons = [Printer, Layers3, ShieldCheck, Truck, BadgeCheck, Printer, Layers3, ShieldCheck, Truck]
 
@@ -28,6 +31,8 @@ export function HomePage() {
   const { content } = useContent(locale)
   const productImages = useProductImages(locale)
   const reduceMotion = useReducedMotion()
+  const heroSceneImage = useThemedImage(heroSceneDark, heroSceneLight)
+  const warehouseImage = useThemedImage(warehouseDark, warehouseLight)
 
   return (
     <>
@@ -273,24 +278,33 @@ export function HomePage() {
           {content.products.items.slice(0, 8).map((item, index) => (
             <motion.div
               key={item.name}
-              className="group overflow-hidden rounded-[1.5rem] border border-white/10"
               initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={reduceMotion ? undefined : { duration: 0.5, delay: 0.04 * index, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="relative h-40 overflow-hidden bg-white/4">
-                <img
-                  src={productImages[index % productImages.length]}
-                  alt={item.name}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              </div>
-              <div className="p-3">
-                <div className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-accent">{item.category}</div>
-                <div className="mt-1 text-sm font-medium text-white">{item.name}</div>
-              </div>
+              <Link
+                to={`/products/${index}`}
+                className="product-card group block overflow-hidden rounded-[1.5rem] border border-white/10"
+              >
+                <div className="relative h-40 overflow-hidden bg-white/4">
+                  <img
+                    src={productImages[index % productImages.length]}
+                    alt={item.name}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3">
+                    <span className="rounded-full border border-accent/22 bg-black/50 px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-accent backdrop-blur-sm">
+                      {item.category}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2 p-3">
+                  <div className="text-sm font-medium text-white leading-snug">{item.name}</div>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+                </div>
+              </Link>
             </motion.div>
           ))}
         </div>
