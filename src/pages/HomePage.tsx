@@ -18,11 +18,11 @@ import { useContent } from '../hooks/useContent'
 import { useProductImages } from '../hooks/useProductImages'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
+import { ThemedImage } from '../components/ThemedImage'
 import heroSceneDark from '../../photos/hero-dark.png'
 import heroSceneLight from '../../photos/hero-light.png'
 import warehouseDark from '../../photos/warehouse.png'
 import warehouseLight from '../../photos/warehouse-light.png'
-import { useThemedImage } from '../hooks/useThemedImage'
 
 const serviceIcons = [Printer, Layers3, ShieldCheck, Truck, BadgeCheck, Printer, Layers3, ShieldCheck, Truck]
 
@@ -31,8 +31,6 @@ export function HomePage() {
   const { content } = useContent(locale)
   const productImages = useProductImages(locale)
   const reduceMotion = useReducedMotion()
-  const heroSceneImage = useThemedImage(heroSceneDark, heroSceneLight)
-  const warehouseImage = useThemedImage(warehouseDark, warehouseLight)
 
   return (
     <>
@@ -85,11 +83,13 @@ export function HomePage() {
           viewport={{ once: true, amount: 0.22 }}
           transition={reduceMotion ? undefined : { duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/4">
-            <img
-              src={heroSceneImage}
+          <div className="relative rounded-[2rem] border border-white/10 bg-white/4">
+            <ThemedImage
+              darkSrc={heroSceneDark}
+              lightSrc={heroSceneLight}
               alt="Premium lamination film roll"
-              className="h-[540px] w-full object-cover"
+              className="rounded-[2rem]"
+              imageClassName="h-[540px] w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
@@ -367,10 +367,12 @@ export function HomePage() {
         <div className="glass-panel overflow-hidden rounded-[2rem]">
           <div className="relative grid lg:grid-cols-[1fr_1.1fr]">
             <div className="relative hidden overflow-hidden lg:block">
-              <img
-                src={warehouseImage}
+              <ThemedImage
+                darkSrc={warehouseDark}
+                lightSrc={warehouseLight}
                 alt="Warehouse"
-                className="h-full w-full object-cover"
+                className="absolute inset-0"
+                imageClassName="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/60" />
             </div>

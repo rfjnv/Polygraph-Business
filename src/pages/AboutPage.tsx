@@ -5,18 +5,16 @@ import { useContent } from '../hooks/useContent'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import { CountUp } from '../components/CountUp'
+import { ThemedImage } from '../components/ThemedImage'
 import warehouseDark from '../../photos/warehouse.png'
 import warehouseLight from '../../photos/warehouse-light.png'
 import paperRollDark from '../../photos/14.png'
 import paperRollLight from '../../photos/14-light.png'
-import { useThemedImage } from '../hooks/useThemedImage'
 
 export function AboutPage() {
   const { locale } = useApp()
   const { content } = useContent(locale)
   const reduceMotion = useReducedMotion()
-  const warehouseImage = useThemedImage(warehouseDark, warehouseLight)
-  const paperRollImage = useThemedImage(paperRollDark, paperRollLight)
 
   return (
     <>
@@ -35,11 +33,13 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-[2rem]">
-          <img
-            src={paperRollImage}
+        <div className="mt-10 rounded-[2rem]">
+          <ThemedImage
+            darkSrc={paperRollDark}
+            lightSrc={paperRollLight}
             alt="Materials in production"
-            className="h-72 w-full object-cover sm:h-96"
+            className="rounded-[2rem]"
+            imageClassName="h-72 w-full object-cover sm:h-96"
           />
         </div>
       </MotionSection>
@@ -78,7 +78,13 @@ export function AboutPage() {
 
           <div className="supply-chain-panel">
             <div className="supply-chain-visual">
-              <img src={warehouseImage} alt="Warehouse" className="supply-chain-photo" />
+              <ThemedImage
+                darkSrc={warehouseDark}
+                lightSrc={warehouseLight}
+                alt="Warehouse"
+                className="absolute inset-0"
+                imageClassName="supply-chain-photo"
+              />
               <div className="supply-chain-photo-overlay" />
             </div>
             <div className="supply-chain-copy">
