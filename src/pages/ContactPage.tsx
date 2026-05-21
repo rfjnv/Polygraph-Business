@@ -257,10 +257,6 @@ export function ContactPage() {
               {submitMessage && <p className="text-sm leading-6 text-accent">{submitMessage}</p>}
             </form>
 
-            <div className="mt-6 rounded-[1.5rem] border border-white/8 bg-black/20 p-5">
-              <div className="text-sm font-medium text-white">{form.channelsTitle}</div>
-              <p className="mt-2 text-sm leading-6 text-muted">{form.channelsDescription}</p>
-            </div>
           </div>
         </div>
       </MotionSection>
