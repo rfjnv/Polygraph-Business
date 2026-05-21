@@ -622,6 +622,16 @@ html[data-theme='light'] .cursor-glow {
   box-shadow: 0 24px 48px rgba(79, 140, 255, 0.28);
 }
 
+html[data-theme='light'] .primary-button {
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f8cff 0%, #2d6fe8 100%);
+  box-shadow: 0 12px 32px rgba(79, 140, 255, 0.32);
+}
+
+html[data-theme='light'] .primary-button:hover {
+  box-shadow: 0 18px 42px rgba(79, 140, 255, 0.42);
+}
+
 .secondary-button {
   color: var(--secondary-text);
   border: 1px solid var(--secondary-border);
