@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { defaultProductImages, resolveImageUrl } from '../data/defaultProductImages'
+import { getDefaultProductImages, resolveImageUrl } from '../data/defaultProductImages'
+import { useApp } from '../context/AppContext'
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase'
 import type { Locale } from '../types'
 
 /** Product image URLs from Supabase (by sort_order index), with static fallbacks */
 export function useProductImages(locale: Locale): string[] {
-  const [urls, setUrls] = useState<string[]>([...defaultProductImages])
+  const { theme } = useApp()
+  const [urls, setUrls] = useState<string[]>(() => getDefaultProductImages(theme))
 
   useEffect(() => {
+    const fallbackImages = getDefaultProductImages(theme)
+
     if (!isSupabaseConfigured) {
-      setUrls([...defaultProductImages])
+      setUrls(fallbackImages)
       return
     }
 
@@ -24,10 +28,14 @@ export function useProductImages(locale: Locale): string[] {
       .eq('locale', locale)
       .order('sort_order')
       .then(({ data, error }) => {
-        if (cancelled || error || !data?.length) return
+        if (cancelled) return
+        if (error || !data?.length) {
+          setUrls(fallbackImages)
+          return
+        }
         setUrls(
           data.map((row, index) =>
-            resolveImageUrl(row.image_url as string | null, index),
+            resolveImageUrl(row.image_url as string | null, index, theme),
           ),
         )
       })
@@ -35,7 +43,7 @@ export function useProductImages(locale: Locale): string[] {
     return () => {
       cancelled = true
     }
-  }, [locale])
+  }, [locale, theme])
 
   return urls
 }
