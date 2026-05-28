@@ -77,7 +77,7 @@ export function ProductDetailPage() {
             transition={reduceMotion ? undefined : { duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Category badge */}
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/22 bg-accent/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-accent">
+            <div className="content-tag inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.18em]">
               {product.category}
             </div>
 
@@ -160,7 +160,9 @@ export function ProductDetailPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 </div>
                 <div className="p-4">
-                  <div className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-accent">{category}</div>
+                  <div className="content-tag inline-flex rounded-full px-2.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em]">
+                    {category}
+                  </div>
                   <div className="mt-1 text-sm font-medium text-white">{name}</div>
                 </div>
               </Link>

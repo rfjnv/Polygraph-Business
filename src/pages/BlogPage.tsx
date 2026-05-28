@@ -54,7 +54,7 @@ export function BlogPage() {
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-3 text-xs text-muted">
-                  <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-accent">
+                  <span className="content-tag rounded-full px-2.5 py-1">
                     {post.category}
                   </span>
                   <span>{post.date}</span>
