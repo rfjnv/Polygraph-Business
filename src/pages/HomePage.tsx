@@ -285,7 +285,7 @@ export function HomePage() {
             >
               <Link
                 to={`/products/${index}`}
-                className="product-card group block overflow-hidden rounded-[1.5rem] border border-white/10"
+                className="product-card group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10"
               >
                 <div className="relative h-40 overflow-hidden bg-white/4">
                   <img
@@ -300,8 +300,8 @@ export function HomePage() {
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between gap-2 p-3">
-                  <div className="text-sm font-medium text-white leading-snug">{item.name}</div>
+                <div className="flex min-h-[68px] items-start justify-between gap-2 p-3">
+                  <div className="line-clamp-2 text-sm font-medium leading-snug text-white">{item.name}</div>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
                 </div>
               </Link>
