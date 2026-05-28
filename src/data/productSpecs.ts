@@ -18,7 +18,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Глянцевая' },
       { label: { ru: 'Формат', uz: 'Format', en: 'Format' }, value: '50×70 см' },
       { label: { ru: 'В упаковке', uz: 'Qadoqda', en: 'Pack qty' }, value: '200 листов' },
-      { label: { ru: 'Цена за лист', uz: 'Bir varaq narxi', en: 'Price per sheet' }, value: '2 000 сум (с НДС)' },
+      { label: { ru: 'Исполнение', uz: "Ko'rinish", en: 'Variant' }, value: 'С насечкой / без насечки' },
     ],
     features: {
       ru: ['Для печати этикеток и стикеров', 'Высокая адгезия к большинству поверхностей', 'Устойчивость к влаге'],
@@ -33,7 +33,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Рулонная самоклейка' },
       { label: { ru: 'Ширина и длина', uz: 'Kenglik va uzunlik', en: 'Width & length' }, value: '1 м × 2000 м' },
       { label: { ru: 'Клей / покрытие', uz: 'Yelim / qoplama', en: 'Adhesive / finish' }, value: 'Акрил или хот-мелт, полуглянец' },
-      { label: { ru: 'Цена', uz: 'Narx', en: 'Price' }, value: 'FASSON: 4 500 сум за п/м²' },
+      { label: { ru: 'Бренды', uz: 'Brendlar', en: 'Brands' }, value: 'FASSON, LIANG DU' },
     ],
     features: {
       ru: ['Флексографическая и цифровая печать', 'Постоянный и съёмный клей', 'Европейское производство'],
@@ -48,7 +48,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Плотность', uz: 'Zichlik', en: 'Weight' }, value: '170 гр/м²' },
       { label: { ru: 'Покрытие', uz: 'Qoplama', en: 'Finish' }, value: 'Глянцевое двустороннее' },
       { label: { ru: 'Формат', uz: 'Format', en: 'Format' }, value: '70×100 см' },
-      { label: { ru: 'Упаковка / цена', uz: 'Qadoq / narx', en: 'Pack / price' }, value: '250 листов, 1 790 сум за лист' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '250 листов' },
     ],
     features: {
       ru: ['Офсетная и цифровая печать', 'Высокая белизна и гладкость', 'Для буклетов, каталогов, упаковки'],
@@ -63,7 +63,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Плотность', uz: 'Zichlik', en: 'Weight' }, value: '105 гр/м²' },
       { label: { ru: 'Покрытие', uz: 'Qoplama', en: 'Finish' }, value: 'Матовое двустороннее' },
       { label: { ru: 'Формат', uz: 'Format', en: 'Format' }, value: '70×100 см' },
-      { label: { ru: 'Упаковка / цена', uz: 'Qadoq / narx', en: 'Pack / price' }, value: '250 листов, 1 120 сум за лист' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '250 листов' },
     ],
     features: {
       ru: ['Матовая поверхность без бликов', 'Для журналов, брошюр, рекламных материалов', 'Высокая печатная насыщенность'],
@@ -77,7 +77,6 @@ export const productDetails: ProductDetail[] = [
     specs: [
       { label: { ru: 'Размеры', uz: "O'lchamlar", en: 'Sizes' }, value: '0,3×1,3; 0,4×1,2/1,3/1,4; 0,5×1,5; 0,6×1,3/1,9; 0,7×2,3; 0,8×2,5' },
       { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '50 шт.' },
-      { label: { ru: 'Цена за пачку', uz: 'Qadoq narxi', en: 'Price per pack' }, value: '400 000 сум' },
       { label: { ru: 'Актуальность', uz: 'Amal qilish', en: 'Validity' }, value: 'С НДС, по прайсу от 15.01.2025' },
     ],
     features: {
@@ -93,7 +92,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Цвета', uz: 'Ranglar', en: 'Colours' }, value: 'Золото, серебро, цветная, голограмма' },
       { label: { ru: 'Ширина', uz: 'Kenglik', en: 'Width' }, value: '64 см' },
       { label: { ru: 'Длина рулона', uz: 'Rulon uzunligi', en: 'Roll length' }, value: '120 / 180 / 240 / 360 м' },
-      { label: { ru: 'Цена', uz: 'Narx', en: 'Price' }, value: 'от 150 000 до 450 000 сум за рулон' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '4 / 8 / 10 рулонов' },
     ],
     features: {
       ru: ['Золото, серебро, зелёный, красный, синий, фиолетовый, чёрный, белый', 'Голограмма под заказ', 'Высокая чёткость и яркость тиснения'],
@@ -108,7 +107,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Глянцевая' },
       { label: { ru: 'Толщина', uz: 'Qalinlik', en: 'Thickness' }, value: '17 мкрн' },
       { label: { ru: 'Длина рулона', uz: 'Rulon uzunligi', en: 'Roll length' }, value: '3000 м' },
-      { label: { ru: 'Цена за кг', uz: '1 kg narxi', en: 'Price per kg' }, value: '43 000 сум' },
+      { label: { ru: 'Ширины', uz: 'Kengliklar', en: 'Widths' }, value: '30, 35, 42, 50, 55, 60, 62, 65, 70, 72 см' },
     ],
     features: {
       ru: ['Глянцевое покрытие для яркой полиграфии', 'Высокая прозрачность и блеск', 'Для журналов, упаковки, каталогов'],
@@ -123,7 +122,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Матовая' },
       { label: { ru: 'Толщина', uz: 'Qalinlik', en: 'Thickness' }, value: '17 мкрн' },
       { label: { ru: 'Длина рулона', uz: 'Rulon uzunligi', en: 'Roll length' }, value: '3000 м' },
-      { label: { ru: 'Цена за кг', uz: '1 kg narxi', en: 'Price per kg' }, value: '43 000 сум' },
+      { label: { ru: 'Ширины', uz: 'Kengliklar', en: 'Widths' }, value: '30, 35, 42, 50, 60, 62, 70 см' },
     ],
     features: {
       ru: ['Матовый эффект без бликов', 'Стойкость к царапинам и истиранию', 'Для премиум упаковки'],
@@ -138,7 +137,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Soft Touch' },
       { label: { ru: 'Толщина', uz: 'Qalinlik', en: 'Thickness' }, value: '27 мкрн' },
       { label: { ru: 'Ширина / длина', uz: 'Kenglik / uzunlik', en: 'Width / length' }, value: '50 см / 1000 м' },
-      { label: { ru: 'Цена за кг', uz: '1 kg narxi', en: 'Price per kg' }, value: '200 000 сум' },
+      { label: { ru: 'Сегмент', uz: 'Segment', en: 'Segment' }, value: 'Премиум ламинация' },
     ],
     features: {
       ru: ['Бархатистое тактильное ощущение', 'Защита от отпечатков пальцев', 'Люкс-эффект для упаковки'],
@@ -153,7 +152,7 @@ export const productDetails: ProductDetail[] = [
       { label: { ru: 'Система', uz: 'Tizim', en: 'System' }, value: 'CMYK (4+0)' },
       { label: { ru: 'Бренд', uz: 'Brend', en: 'Brand' }, value: 'POWER-BRANCHER' },
       { label: { ru: 'Упаковка', uz: 'Qadoqlash', en: 'Pack' }, value: '2,5 кг' },
-      { label: { ru: 'Цена за кг', uz: '1 kg narxi', en: 'Price per kg' }, value: '86 000 сум' },
+      { label: { ru: 'Серия', uz: 'Seriya', en: 'Series' }, value: 'Офсетные краски для стандартной CMYK печати' },
     ],
     features: {
       ru: ['CMYK стандарт для офсетной печати', 'Пантонные краски BRANCHER', 'Стойкость к истиранию и влаге'],
@@ -167,7 +166,6 @@ export const productDetails: ProductDetail[] = [
     specs: [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'С металлическими планками' },
       { label: { ru: 'Форматы', uz: 'Formatlar', en: 'Formats' }, value: '520×440, 772×627, 791×665, 1052×840, 1060×860 мм' },
-      { label: { ru: 'Цена', uz: 'Narx', en: 'Price' }, value: 'от 480 000 до 850 000 сум за шт.' },
       { label: { ru: 'Класс', uz: 'Sinf', en: 'Grade' }, value: 'Высококачественная офсетная резина' },
     ],
     features: {
@@ -182,8 +180,7 @@ export const productDetails: ProductDetail[] = [
     specs: [
       { label: { ru: 'Бренд', uz: 'Brend', en: 'Brand' }, value: 'TEKNOVA' },
       { label: { ru: 'Позиции', uz: 'Pozitsiyalar', en: 'Products' }, value: 'Смывки, добавки, очистители, проявители, тальк' },
-      { label: { ru: 'Цена за 1 л', uz: '1 l narxi', en: 'Price per 1 L' }, value: 'обычно 50 000–65 000 сум' },
-      { label: { ru: 'Дополнительно', uz: "Qo'shimcha", en: 'Also' }, value: 'Водно-дисперсионные лаки: 45 000–55 000 сум' },
+      { label: { ru: 'Дополнительно', uz: "Qo'shimcha", en: 'Also' }, value: 'Водно-дисперсионные лаки (глянец/матт)' },
     ],
     features: {
       ru: ['Смывки для печатных валов и форм', 'Добавки к увлажнению и защитные лаки', 'Полная линейка для офсетных машин'],
