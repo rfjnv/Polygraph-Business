@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Mail, MessageCircle, Phone, Send, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -10,6 +10,7 @@ export function SupportChatWidget() {
   const { locale } = useApp()
   const { content } = useContent(locale)
   const [isOpen, setIsOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement | null>(null)
 
   const labels = {
     title: locale === 'ru' ? 'Поддержка' : locale === 'uz' ? "Qo'llab-quvvatlash" : 'Support',
@@ -23,10 +24,33 @@ export function SupportChatWidget() {
     telegram: 'Telegram',
     phone: locale === 'ru' ? 'Позвонить' : locale === 'uz' ? "Qo'ng'iroq qilish" : 'Call',
     email: 'Email',
+    close: locale === 'ru' ? 'Закрыть чат поддержки' : locale === 'uz' ? "Qo'llab-quvvatlash chatini yopish" : 'Close support chat',
   }
 
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null
+      if (!target) return
+      if (rootRef.current?.contains(target)) return
+      setIsOpen(false)
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+
+    window.addEventListener('pointerdown', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div ref={rootRef} className="fixed bottom-5 right-5 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -45,7 +69,7 @@ export function SupportChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="rounded-full border border-white/12 bg-white/6 p-1.5 text-muted transition-colors hover:text-white"
-                aria-label="Close support chat"
+                aria-label={labels.close}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -78,6 +102,7 @@ export function SupportChatWidget() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={labels.open}
+        aria-expanded={isOpen}
         className="flex h-14 w-14 items-center justify-center rounded-full border border-white/16 bg-accent text-white shadow-[0_18px_45px_rgba(79,140,255,0.45)] transition-transform hover:scale-105"
       >
         <MessageCircle className="h-6 w-6" />
