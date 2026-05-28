@@ -50,7 +50,7 @@ export function SupportChatWidget() {
   }, [isOpen])
 
   return (
-    <div ref={rootRef} className="fixed bottom-5 right-5 z-50">
+    <div ref={rootRef} className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
