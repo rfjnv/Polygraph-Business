@@ -27,10 +27,10 @@ import type { Theme } from '../types'
 /** Fallback product images when Supabase image_url is empty */
 export const defaultProductImagesByTheme = {
   dark: [
+    newDark4,
     newDark1,
     newDark2,
     newDark3,
-    newDark4,
     newDark5,
     newDark6,
     newDark7,
@@ -41,10 +41,10 @@ export const defaultProductImagesByTheme = {
     newDark12,
   ],
   light: [
+    newLight4,
     newLight1,
     newLight2,
     newLight3,
-    newLight4,
     newLight5,
     newLight6,
     newLight7,
