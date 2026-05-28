@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
-import { defaultProductImages, resolveImageUrl } from '../data/defaultProductImages'
+import { getDefaultProductImages, resolveImageUrl } from '../data/defaultProductImages'
+import { useApp } from '../context/AppContext'
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase'
 import type { Locale } from '../types'
 
-const defaultBlogImages = defaultProductImages.slice(0, 3)
-
 export function useBlogImages(locale: Locale): string[] {
-  const [urls, setUrls] = useState<string[]>([...defaultBlogImages])
+  const { theme } = useApp()
+  const [urls, setUrls] = useState<string[]>(() => getDefaultProductImages(theme).slice(0, 3))
 
   useEffect(() => {
+    const defaultBlogImages = getDefaultProductImages(theme).slice(0, 3)
+
     if (!isSupabaseConfigured) {
       setUrls([...defaultBlogImages])
       return
@@ -25,10 +27,14 @@ export function useBlogImages(locale: Locale): string[] {
       .eq('locale', locale)
       .order('sort_order')
       .then(({ data, error }) => {
-        if (cancelled || error || !data?.length) return
+        if (cancelled) return
+        if (error || !data?.length) {
+          setUrls([...defaultBlogImages])
+          return
+        }
         setUrls(
           data.map((row, index) =>
-            resolveImageUrl(row.cover_url as string | null, index),
+            resolveImageUrl(row.cover_url as string | null, index, theme),
           ),
         )
       })
@@ -36,7 +42,7 @@ export function useBlogImages(locale: Locale): string[] {
     return () => {
       cancelled = true
     }
-  }, [locale])
+  }, [locale, theme])
 
   return urls
 }

@@ -8,8 +8,8 @@ import { CountUp } from '../components/CountUp'
 import { ThemedImage } from '../components/ThemedImage'
 import warehouseDark from '../../photos/warehouse.png'
 import warehouseLight from '../../photos/warehouse-light.png'
-import paperRollDark from '../../photos/14.png'
-import paperRollLight from '../../photos/14-light.png'
+import paperRollDark from '../../photos/new-dark-1.png'
+import paperRollLight from '../../photos/new-light-1.png'
 
 export function AboutPage() {
   const { locale } = useApp()
