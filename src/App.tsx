@@ -5,6 +5,7 @@ import { AppProvider, useApp } from './context/AppContext'
 import { useContent } from './hooks/useContent'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
+import { SupportChatWidget } from './components/SupportChatWidget'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
 import { ServicesPage } from './pages/ServicesPage'
@@ -118,6 +119,7 @@ function PublicLayout() {
         </main>
         <Footer />
       </div>
+      <SupportChatWidget />
     </div>
   )
 }

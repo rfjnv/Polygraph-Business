@@ -1084,6 +1084,30 @@ html[data-theme='light'] .select-menu-item-active {
   color: var(--color-heading);
 }
 
+.support-chat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  color: rgba(244, 247, 251, 0.92);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.support-chat-link:hover {
+  border-color: rgba(79, 140, 255, 0.34);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+html[data-theme='light'] .support-chat-link {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  color: rgba(15, 23, 42, 0.9);
+}
+
 .break-words {
   overflow-wrap: anywhere;
 }
