@@ -52,7 +52,7 @@ export function ProductsPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="rounded-full border border-accent/22 bg-black/50 px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-accent backdrop-blur-sm">
+                    <span className="product-category-tag rounded-full px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.16em] backdrop-blur-sm">
                       {item.category}
                     </span>
                   </div>
