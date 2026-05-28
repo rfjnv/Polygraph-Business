@@ -72,18 +72,18 @@ export const productDetails: ProductDetail[] = [
     },
     imageIndex: 3,
   },
-  // 4: Целлюлозный картон NINGBO FOLD 270 гр/м²
+  // 4: Биговальный канал (набор размеров)
   {
     specs: [
-      { label: { ru: 'Плотность', uz: 'Zichlik', en: 'Weight' }, value: '250–300 гр/м²' },
-      { label: { ru: 'Форматы', uz: 'Formatlar', en: 'Formats' }, value: '62×94, 70×100 см' },
-      { label: { ru: 'Производство', uz: 'Ishlab chiqarish', en: 'Origin' }, value: 'Китай (NINGBO FOLD), Индия' },
-      { label: { ru: 'Вид', uz: "Ko'rinish", en: 'Type' }, value: 'Листовой и в рулонах' },
+      { label: { ru: 'Размеры', uz: "O'lchamlar", en: 'Sizes' }, value: '0,3×1,3; 0,4×1,2/1,3/1,4; 0,5×1,5; 0,6×1,3/1,9; 0,7×2,3; 0,8×2,5' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '50 шт.' },
+      { label: { ru: 'Цена за пачку', uz: 'Qadoq narxi', en: 'Price per pack' }, value: '400 000 сум' },
+      { label: { ru: 'Актуальность', uz: 'Amal qilish', en: 'Validity' }, value: 'С НДС, по прайсу от 15.01.2025' },
     ],
     features: {
-      ru: ['Для упаковочных коробок и вставок', 'Высокая жёсткость и чистота волокна', 'Пригоден для ламинации'],
-      uz: ['Qadoqlash qutilar uchun', 'Yuqori qattiqlik', 'Laminatsiyaga mos'],
-      en: ['For packaging boxes and inserts', 'High stiffness and fibre purity', 'Suitable for lamination'],
+      ru: ['Вспомогательный материал для послепечатных работ', 'Подходит для формирования аккуратной биговки', 'Набор популярных размеров под разные задачи'],
+      uz: ["Bosmadan keyingi ishlov uchun yordamchi material", "Aniq buklash chizig'ini hosil qilish uchun mos", "Turli vazifalar uchun ommabop o'lchamlar to'plami"],
+      en: ['Auxiliary material for post-press operations', 'Suitable for clean and precise creasing', 'Includes common sizes for different production needs'],
     },
     imageIndex: 4,
   },
