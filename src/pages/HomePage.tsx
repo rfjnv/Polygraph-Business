@@ -19,10 +19,10 @@ import { useProductImages } from '../hooks/useProductImages'
 import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import { ThemedImage } from '../components/ThemedImage'
-import heroSceneDark from '../../photos/hero-dark.png'
-import heroSceneLight from '../../photos/hero-light.png'
-import warehouseDark from '../../photos/warehouse.png'
-import warehouseLight from '../../photos/warehouse-light.png'
+import heroSceneDark from '../../photos/hero-dark.webp'
+import heroSceneLight from '../../photos/hero-light.webp'
+import warehouseDark from '../../photos/warehouse.webp'
+import warehouseLight from '../../photos/warehouse-light.webp'
 
 const serviceIcons = [Printer, Layers3, ShieldCheck, Truck, BadgeCheck, Printer, Layers3, ShieldCheck, Truck]
 
@@ -88,6 +88,7 @@ export function HomePage() {
               darkSrc={heroSceneDark}
               lightSrc={heroSceneLight}
               alt="Premium lamination film roll"
+              loading="eager"
               className="rounded-[2rem]"
               imageClassName="h-[540px] w-full object-cover"
             />
@@ -201,6 +202,8 @@ export function HomePage() {
               <img
                 src="/logo-for-applications.png"
                 alt="Client logo"
+                loading="lazy"
+                decoding="async"
                 className="relative h-full w-full object-contain grayscale opacity-50 transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
               />
             </motion.div>
@@ -291,6 +294,8 @@ export function HomePage() {
                   <img
                     src={productImages[index % productImages.length]}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -338,6 +343,8 @@ export function HomePage() {
                 <img
                   src={productImages[(index + 3) % productImages.length]}
                   alt={post.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

@@ -6,24 +6,28 @@ type Props = {
   alt: string
   className?: string
   imageClassName?: string
+  loading?: 'eager' | 'lazy'
 }
 
-export function ThemedImage({ darkSrc, lightSrc, alt, className = '', imageClassName = '' }: Props) {
+export function ThemedImage({
+  darkSrc,
+  lightSrc,
+  alt,
+  className = '',
+  imageClassName = '',
+  loading = 'lazy',
+}: Props) {
   const { theme } = useApp()
-  const isLight = theme === 'light'
+  const src = theme === 'light' ? lightSrc : darkSrc
 
   return (
     <div className={`themed-image ${className}`}>
       <img
-        src={darkSrc}
+        src={src}
         alt={alt}
-        className={`themed-image-layer ${isLight ? 'themed-image-hidden' : 'themed-image-visible'} ${imageClassName}`}
-      />
-      <img
-        src={lightSrc}
-        alt=""
-        aria-hidden="true"
-        className={`themed-image-layer ${isLight ? 'themed-image-visible' : 'themed-image-hidden'} ${imageClassName}`}
+        loading={loading}
+        decoding="async"
+        className={`themed-image-layer themed-image-visible ${imageClassName}`}
       />
     </div>
   )

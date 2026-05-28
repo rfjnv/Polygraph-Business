@@ -64,6 +64,8 @@ export function ProductDetailPage() {
             <img
               src={image}
               alt={product.name}
+              loading="eager"
+              decoding="async"
               className="h-72 w-full object-cover sm:h-96 lg:h-[460px]"
             />
           </motion.div>
@@ -151,6 +153,8 @@ export function ProductDetailPage() {
                   <img
                     src={productImages[i % productImages.length]}
                     alt={name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />

@@ -6,10 +6,10 @@ import { MotionSection } from '../components/MotionSection'
 import { SectionHeading } from '../components/SectionHeading'
 import { CountUp } from '../components/CountUp'
 import { ThemedImage } from '../components/ThemedImage'
-import warehouseDark from '../../photos/warehouse.png'
-import warehouseLight from '../../photos/warehouse-light.png'
-import paperRollDark from '../../photos/new-dark-1.png'
-import paperRollLight from '../../photos/new-light-1.png'
+import warehouseDark from '../../photos/warehouse.webp'
+import warehouseLight from '../../photos/warehouse-light.webp'
+import paperRollDark from '../../photos/new-dark-1.webp'
+import paperRollLight from '../../photos/new-light-1.webp'
 
 export function AboutPage() {
   const { locale } = useApp()
