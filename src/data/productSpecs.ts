@@ -12,13 +12,13 @@ export type ProductDetail = {
 }
 
 export const productDetails: ProductDetail[] = [
-  // 0: Самоклеящаяся бумага глянц (Китай) 50×70
+  // 0: Самоклеящаяся бумага в листах
   {
     specs: [
-      { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Глянцевая' },
-      { label: { ru: 'Формат', uz: 'Format', en: 'Format' }, value: '50×70 см' },
-      { label: { ru: 'В упаковке', uz: 'Qadoqda', en: 'Pack qty' }, value: '200 листов' },
-      { label: { ru: 'Исполнение', uz: "Ko'rinish", en: 'Variant' }, value: 'С насечкой / без насечки' },
+      { label: { ru: 'Страны / типы', uz: 'Mamlakat / turlar', en: 'Origins / types' }, value: 'Китай (глянец), Турция (полуглянец)' },
+      { label: { ru: 'Форматы', uz: 'Formatlar', en: 'Formats' }, value: '50×35, 50×70, 70×100' },
+      { label: { ru: 'Исполнение', uz: "Ko'rinish", en: 'Variants' }, value: 'С насечкой / без насечки' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack qty' }, value: '100–200 листов (в зависимости от формата)' },
     ],
     features: {
       ru: ['Для печати этикеток и стикеров', 'Высокая адгезия к большинству поверхностей', 'Устойчивость к влаге'],
@@ -27,7 +27,7 @@ export const productDetails: ProductDetail[] = [
     },
     imageIndex: 0,
   },
-  // 1: FASSON самоклейка в рулонах
+  // 1: Самоклеящаяся бумага в рулонах
   {
     specs: [
       { label: { ru: 'Тип', uz: 'Tur', en: 'Type' }, value: 'Рулонная самоклейка' },
@@ -42,13 +42,13 @@ export const productDetails: ProductDetail[] = [
     },
     imageIndex: 1,
   },
-  // 2: Мелованная бумага HI-KOTE глянц 170 гр/м²
+  // 2: Мелованная бумага HI-KOTE (глянец)
   {
     specs: [
-      { label: { ru: 'Плотность', uz: 'Zichlik', en: 'Weight' }, value: '170 гр/м²' },
+      { label: { ru: 'Плотности', uz: 'Zichliklar', en: 'Weights' }, value: '170 и 250 гр/м²' },
       { label: { ru: 'Покрытие', uz: 'Qoplama', en: 'Finish' }, value: 'Глянцевое двустороннее' },
       { label: { ru: 'Формат', uz: 'Format', en: 'Format' }, value: '70×100 см' },
-      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '250 листов' },
+      { label: { ru: 'Упаковка', uz: 'Qadoq', en: 'Pack' }, value: '125 или 250 листов' },
     ],
     features: {
       ru: ['Офсетная и цифровая печать', 'Высокая белизна и гладкость', 'Для буклетов, каталогов, упаковки'],
@@ -57,7 +57,7 @@ export const productDetails: ProductDetail[] = [
     },
     imageIndex: 2,
   },
-  // 3: Мелованная бумага HI-KOTE матт 105 гр/м²
+  // 3: Мелованная бумага HI-KOTE (матт)
   {
     specs: [
       { label: { ru: 'Плотность', uz: 'Zichlik', en: 'Weight' }, value: '105 гр/м²' },
