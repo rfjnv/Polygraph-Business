@@ -1,0 +1,141 @@
+const brands = {
+  pb: {
+    name: 'Polygraph Business', path: '/qr',
+    title: ['Материалы|для полиграфии', 'Poligrafiya|materiallari'],
+    phones: ['90 900 33 55', '99 907 33 55', '91 485 33 55', '95 831 33 55'],
+    telegram: ['pbtrade1', 'pbtrade2', 'pbtrade3', 'pbtrade4'],
+    items: [
+      ['Самоклеящаяся бумага','O‘zi yopishadigan qog‘oz','Листы 50 × 70 и 70 × 100 см, с насечкой и без.','50 × 70 va 70 × 100 sm o‘lchamdagi varaqlar. Orqa qatlami kesilgan va kesilmagan turlari bor.'],
+      ['Плёнка для ламинации','Laminatsiya plyonkasi','Глянцевая, матовая, голографическая, Soft Touch и металлизированная под золото или серебро.','Yaltiroq, mat, golografik, Soft Touch, oltin va kumush rangli metall qoplamali plyonkalar.'],
+      ['Фольга для тиснения','Bosma folga','Золотая, серебряная, цветная, голографическая и перламутровая фольга.','Oltin, kumush, rangli, golografik va sadaf tusli folga.'],
+      ['Офсетные и пантонные краски','Ofset va Pantone bo‘yoqlari','Краски CMYK и смесевые цвета по палитре Pantone.','CMYK bo‘yoqlari hamda Pantone palitrasi bo‘yicha aralash ranglar.'],
+      ['Другие материалы','Boshqa materiallar','Офсетные пластины и резина, УФ-лак, термоклей, биговальные каналы и химия для офсетной и ролевой печати.','Ofset plastinalari va rezinasi, UV lak, termoyelim, bigovka kanallari, ofset va rulonli bosma uchun kimyoviy vositalar.']
+    ]
+  },
+  pps: {
+    name: 'Prime Press System', path: '/qr/pps',
+    title: ['От чертежа|до вырубки','Chizmadan|kesishgacha'],
+    phones: ['20 026 33 55','99 871 05 65'],
+    items: [
+      ['Конструкция и макет','Konstruksiya va maket','Проектируем штанцформу в CAD и готовим макет под форму упаковки.','CAD dasturida shtansforma loyihasini chizamiz va qadoq shakliga mos maket tayyorlaymiz.'],
+      ['Ламинация','Laminatsiya','Покрываем упаковку матовой, глянцевой или бархатистой плёнкой Soft Touch.','Qadoqni mat, yaltiroq yoki baxmaldek mayin Soft Touch plyonkasi bilan qoplaymiz.'],
+      ['Тиснение и лак','Folgalash va laklash','Выделяем логотип, надпись или детали рисунка фольгой и выборочным лаком.','Logotip, yozuv yoki naqshni folga yoki tanlab laklash yordamida ajratib ko‘rsatamiz.'],
+      ['Штанцформа и вырубка','Shtansforma va kesish','Изготавливаем штамп и вырубаем заготовки по контуру упаковки.','Shtamp tayyorlaymiz va qadoqni belgilangan kontur bo‘ylab kesamiz.']
+    ]
+  },
+  basys: {
+    name: 'Basys Print', path: '/qr/basys',
+    title: ['Вывод офсетных|пластин CTCP','CTCP ofset|plastinalarini|tayyorlash'],
+    phones: ['71 250 66 86','99 908 33 55','99 814 07 14'],
+    items: [
+      ['Цветоделение','Ranglarni ajratish','Для каждого цвета готовим отдельное изображение.','Har bir rang uchun alohida tasvir tayyorlaymiz.'],
+      ['Экспонирование','Eksponirlash','Переносим изображение на пластину с помощью УФ-света, без фотоплёнки.','Tasvirni fotoplyonkasiz, ultrabinafsha nur yordamida plastinaga tushiramiz.'],
+      ['Проявление','Ochiltirish','Удаляем покрытие на участках, которые не должны принимать краску.','Bo‘yoq tushmasligi kerak bo‘lgan joylardan qoplamani olib tashlaymiz.'],
+      ['Готовые формы','Tayyor bosma qoliplari','Для полноцветной печати CMYK выдаём комплект из четырёх пластин.','To‘liq rangli CMYK bosmasi uchun to‘rtta plastinadan iborat to‘plam beramiz.']
+    ]
+  }
+}
+const icons = {
+  phone: '<path d="M6 3H4.6a1.8 1.8 0 0 0-1.8 2c.9 8.5 7.7 15.3 16.2 16.2a1.8 1.8 0 0 0 2-1.8v-3a1.7 1.7 0 0 0-1.3-1.7l-3.5-.9a1.7 1.7 0 0 0-1.6.5l-1.5 1.5a15 15 0 0 1-5-5l1.5-1.5a1.7 1.7 0 0 0 .5-1.6l-.9-3.5A1.7 1.7 0 0 0 7.5 3Z"/>',
+  tg: '<path fill="currentColor" stroke="none" d="M21.8 3.8c.8.4.4 2.1.3 2.9l-2.6 13.1c-.3 1.6-1.2 1.7-2.3 1l-6-4.5c-1.1-.8-.6-1.5 0-2.1l6.6-6.4c.4-.4.1-.6-.3-.4L8 13.5c-.7.5-1.5.5-2.3.3l-4-1.3c-1.5-.6-.4-1.4.3-1.7l17.6-7c.9-.3 1.7-.3 2.2 0Z"/>',
+  save:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  share:'<path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/>',
+  arrow:'<path d="M5 19 19 5M6 5h13v13"/>',
+  plus:'<path d="M5 12h14m-7-7v14"/>',
+  layers:'<path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>'
+}
+const icon = key => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'
+const paths = Object.keys(brands)
+const key = paths.find(k => brands[k].path === location.pathname.replace(/\/+$/, '')) || 'pb'
+const asset = file => '/qr-assets/'+file
+const pageLink = k => brands[k].path
+const brand = brands[key]
+const url = 'https://www.polygraphbusiness.com'+brand.path
+const tel = n => '+998'+n.replaceAll(' ','')
+let lang = Number(new URLSearchParams(location.search).get('lang') === 'uz')
+const t = (ru,uz) => lang ? uz : ru
+const root = document.getElementById('root')
+const vcard = ['BEGIN:VCARD','VERSION:3.0','FN:'+brand.name,'N:'+brand.name+';;;;','ORG:'+brand.name,
+  ...brand.phones.map(n=>'TEL;TYPE=WORK,VOICE:'+tel(n)), 'URL:'+url,
+  ...(brand.telegram ? ['NOTE:'+brand.telegram.map((handle,i)=>(i+1)+'. @'+handle).join(' / ')] : []),
+  'END:VCARD',''].join('\r\n')
+const vcfLink = 'data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard)
+function render() {
+  const heading = brand.title[lang]
+  document.title = brand.name+' — '+heading.replaceAll('|',' ')
+  document.querySelector('meta[name=description]').content = document.title+' · '+brand.phones.map(n=>'+998 '+n).join(' · ')
+  document.querySelector('meta[name=theme-color]').content = '#ffffff'
+  document.documentElement.lang = t('ru','uz')
+  document.body.className = key
+  const retained = [...root.querySelectorAll('details')].map(d=>d.open)
+  root.innerHTML = `
+  <header>
+    <img class="logo" src="${asset(key+'.svg')}" alt="${brand.name}">
+    <nav aria-label="${t('Язык','Til')}">
+      ${['RU','UZ'].map((l,i)=>`<button type="button" aria-pressed="${i===lang}" lang="${l.toLowerCase()}">${l}</button>`).join('')}
+    </nav>
+  </header>
+  <main>
+    <div class="cover">
+      <img fetchpriority="high" src="${asset(key+'.webp')}" alt="">
+      <h1>${heading.split('|').map(line=>'<span>'+line+'</span>').join('')}</h1>
+    </div>
+    <section class="contacts">
+      <h2>${key==='pb'?t('Менеджеры','Menejerlar'):t('Контакты','Aloqa')}</h2>
+      <div class="numbers">${brand.phones.map((n,i)=>`
+        <div class="person">
+          <a class="call" href="tel:${tel(n)}" aria-label="${t('Позвонить','Qo‘ng‘iroq qilish')} +998 ${n}">${icon('phone')}<span>+998 ${n}</span>${brand.telegram?'':icon('arrow')}</a>
+          ${brand.telegram?`<a class="tg" href="https://t.me/${brand.telegram[i]}" aria-label="Telegram @${brand.telegram[i]}">${icon('tg')}@${brand.telegram[i]}</a>`:''}
+        </div>`).join('')}</div>
+      <div class="actions">
+        <a class="save" href="${vcfLink}" download="${brand.name.replaceAll(' ','-')}.vcf">${icon('save')}${t('Сохранить контакты','Kontaktlarni saqlash')}</a>
+        <button type="button" class="share" aria-label="${t('Поделиться','Ulashish')}" title="${t('Поделиться','Ulashish')}">${icon('share')}</button>
+      </div>
+      <div class="feedback" role="status"></div>
+    </section>
+    <section class="range">
+      <h2>${key==='pb'?t('Материалы','Materiallar'):key==='pps'?t('Услуги','Xizmatlar'):t('Этапы работы','Ish bosqichlari')}</h2>
+      ${brand.items.map((item,i)=>`<details ${retained[i]?'open':''}>
+        <summary>${i===4?'<span class="stack">'+icon('layers')+'</span>':'<img loading="lazy" alt="" src="'+asset(key+i+'.webp')+'">'}<span>${item[lang]}</span>${icon('plus')}</summary>
+        <p>${item[lang+2]}</p>
+      </details>`).join('')}
+      ${key==='pb'?`<a class="catalog" href="https://www.polygraphbusiness.com/products">${t('Открыть каталог','Katalogni ochish')}${icon('arrow')}</a>`:''}
+    </section>
+  </main>
+  <footer>
+   <h2>${t('Группа компаний','Kompaniyalar guruhi')}</h2>
+   <div>${paths.filter(k=>k!==key).map(k=>`<a href="${pageLink(k)}${lang?'?lang=uz':''}"><img src="${asset(k+'.svg')}" alt="${brands[k].name}">${icon('arrow')}</a>`).join('')}</div>
+  </footer>`
+  root.querySelectorAll('nav button').forEach((button,i)=>button.onclick=()=>{
+    if(lang===i) return
+    lang=i
+    const here = new URL(location.href)
+    if(lang) here.searchParams.set('lang','uz')
+    else here.searchParams.delete('lang')
+    try {history.replaceState(null,'',here)} catch {}
+    render()
+    root.querySelectorAll('nav button')[i].focus({preventScroll:true})
+  })
+  root.querySelector('.share').onclick=async()=>{
+    const link=url+(lang?'?lang=uz':'')
+    const status=root.querySelector('.feedback')
+    if(navigator.share){
+      try {await navigator.share({title:brand.name,url:link});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
+    try{
+      await navigator.clipboard.writeText(link)
+      status.textContent=t('Ссылка скопирована','Havola nusxalandi')
+      setTimeout(()=>status.textContent='',3000)
+    } catch {
+      const input=document.createElement('input')
+      input.value=link
+      input.readOnly=true
+      input.setAttribute('aria-label',t('Ссылка для копирования','Nusxa olish uchun havola'))
+      status.replaceChildren(input)
+      input.select()
+    }
+  }
+}
+render()
+
