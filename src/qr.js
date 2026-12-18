@@ -14,6 +14,7 @@ const brands = {
   },
   pps: {
     name: 'Prime Press System', path: '/qr/pps',
+    mapUrl: 'https://yandex.uz/maps/10335/tashkent/?ll=69.219274%2C41.263245&mode=whatshere&whatshere%5Bpoint%5D=69.218998%2C41.263243&whatshere%5Bzoom%5D=17&z=19.92',
     title: ['От чертежа|до вырубки','Chizmadan|kesishgacha'],
     phones: ['20 026 33 55','99 871 05 65'],
     items: [
@@ -25,6 +26,7 @@ const brands = {
   },
   basys: {
     name: 'Basys Print', path: '/qr/basys',
+    mapUrl: 'https://yandex.uz/maps/org/basys_print/16843993710/?ll=69.257314%2C41.269672&z=17.19',
     title: ['Вывод офсетных|пластин CTCP','CTCP ofset|plastinalarini|tayyorlash'],
     phones: ['71 250 66 86','99 908 33 55','99 814 07 14'],
     items: [
@@ -36,6 +38,7 @@ const brands = {
   }
 }
 const icons = {
+  pin: '<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
   phone: '<path d="M6 3H4.6a1.8 1.8 0 0 0-1.8 2c.9 8.5 7.7 15.3 16.2 16.2a1.8 1.8 0 0 0 2-1.8v-3a1.7 1.7 0 0 0-1.3-1.7l-3.5-.9a1.7 1.7 0 0 0-1.6.5l-1.5 1.5a15 15 0 0 1-5-5l1.5-1.5a1.7 1.7 0 0 0 .5-1.6l-.9-3.5A1.7 1.7 0 0 0 7.5 3Z"/>',
   tg: '<path fill="currentColor" stroke="none" d="M21.8 3.8c.8.4.4 2.1.3 2.9l-2.6 13.1c-.3 1.6-1.2 1.7-2.3 1l-6-4.5c-1.1-.8-.6-1.5 0-2.1l6.6-6.4c.4-.4.1-.6-.3-.4L8 13.5c-.7.5-1.5.5-2.3.3l-4-1.3c-1.5-.6-.4-1.4.3-1.7l17.6-7c.9-.3 1.7-.3 2.2 0Z"/>',
   save:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
@@ -92,6 +95,7 @@ function render() {
         <button type="button" class="share" aria-label="${t('Поделиться','Ulashish')}" title="${t('Поделиться','Ulashish')}">${icon('share')}</button>
       </div>
       <div class="feedback" role="status"></div>
+      ${brand.mapUrl ? `<a class="catalog" href="${brand.mapUrl.replaceAll('&','&amp;')}" target="_blank" rel="noopener noreferrer">${icon('pin')}${t('Открыть в Яндекс Картах','Yandex Xaritalarda ochish')}${icon('arrow')}</a>` : ''}
     </section>
     <section class="range">
       <h2>${key==='pb'?t('Материалы','Materiallar'):key==='pps'?t('Услуги','Xizmatlar'):t('Этапы работы','Ish bosqichlari')}</h2>
