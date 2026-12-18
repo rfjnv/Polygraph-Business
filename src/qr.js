@@ -59,7 +59,7 @@ let lang = Number(new URLSearchParams(location.search).get('lang') === 'uz')
 const t = (ru,uz) => lang ? uz : ru
 const root = document.getElementById('root')
 const vcard = ['BEGIN:VCARD','VERSION:3.0','FN:'+brand.name,'N:'+brand.name+';;;;','ORG:'+brand.name,
-  ...brand.phones.map(n=>'TEL;TYPE=WORK,VOICE:'+tel(n)), 'URL:'+url,
+  ...brand.phones.map(n=>'TEL;TYPE=WORK,VOICE:'+tel(n)), 'URL:'+url+'?via=card',
   ...(brand.telegram ? ['NOTE:'+brand.telegram.map((handle,i)=>(i+1)+'. @'+handle).join(' / ')] : []),
   'END:VCARD',''].join('\r\n')
 const vcfLink = 'data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard)
@@ -108,11 +108,12 @@ function render() {
   </main>
   <footer>
    <h2>${t('Группа компаний','Kompaniyalar guruhi')}</h2>
-   <div>${paths.filter(k=>k!==key).map(k=>`<a href="${pageLink(k)}${lang?'?lang=uz':''}"><img src="${asset(k+'.svg')}" alt="${brands[k].name}">${icon('arrow')}</a>`).join('')}</div>
+   <div>${paths.filter(k=>k!==key).map(k=>`<a href="${pageLink(k)}?via=group${lang?'&lang=uz':''}"><img src="${asset(k+'.svg')}" alt="${brands[k].name}">${icon('arrow')}</a>`).join('')}</div>
   </footer>`
   root.querySelectorAll('nav button').forEach((button,i)=>button.onclick=()=>{
     if(lang===i) return
     lang=i
+    track('language')
     const here = new URL(location.href)
     if(lang) here.searchParams.set('lang','uz')
     else here.searchParams.delete('lang')
@@ -121,7 +122,7 @@ function render() {
     root.querySelectorAll('nav button')[i].focus({preventScroll:true})
   })
   root.querySelector('.share').onclick=async()=>{
-    const link=url+(lang?'?lang=uz':'')
+    const link=url+'?via=share'+(lang?'&lang=uz':'')
     const status=root.querySelector('.feedback')
     if(navigator.share){
       try {await navigator.share({title:brand.name,url:link});return}
@@ -141,5 +142,88 @@ function render() {
     }
   }
 }
+const check = new URLSearchParams(location.search).get('qrcheck') === '1'
+const enabled = navigator.doNotTrack !== '1' && navigator.globalPrivacyControl !== true
+const storageKey = 'pb:qr:repeat'
+let visit, visitor, source
+function request(kind, target = 0) {
+  const data = {
+    id: kind === 'open' ? visit : crypto.randomUUID(), visit, brand:key, source,
+    kind, target, lang:t('ru','uz'),
+    visitor: kind === 'open' || kind === 'optin' ? visitor : undefined
+  }
+  return fetch('https://polygraphbusinesscrm.app/api/public/qr/'+(check?'check':'event'), {
+    method:'POST', mode:'cors', credentials:'omit', referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'}, keepalive:true, body:JSON.stringify(data)
+  })
+}
+function track(kind, target) {
+  if (check || !enabled || !visit) return
+  try { request(kind,target).catch(()=>{}) } catch {}
+}
+function start() {
+  if (visit || document.visibilityState !== 'visible' || (!enabled && !check)) return
+  const via = new URLSearchParams(location.search).get('via')
+  const navigation = performance.getEntriesByType?.('navigation')[0]?.type
+  source = navigation === 'reload' || navigation === 'back_forward' ? 'reload'
+    : ['group','share','card'].includes(via) ? via
+    : document.referrer ? 'external' : 'direct'
+  visit = crypto.randomUUID()
+  if (check) {
+    const status = root.querySelector('.feedback')
+    status.textContent = 'Проверяю связь с CRM…'
+    request('open').then(response=>{
+      status.textContent = response.status===204 ? 'Связь с CRM проверена · тест без записи' : 'Ошибка проверки CRM'
+    }).catch(()=>{ status.textContent='CRM недоступна' })
+    return
+  }
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey))
+    if (stored?.until>Date.now() && /^[a-f0-9-]{36}$/.test(stored.id)) visitor=stored.id
+    else localStorage.removeItem(storageKey)
+  } catch {}
+  track('open')
+  const label=document.createElement('label')
+  label.style.cssText='display:flex;gap:9px;align-items:center;padding:0 var(--pad) 24px;color:#586270;font-size:13px;line-height:1.45'
+  const box=document.createElement('input')
+  box.type='checkbox'
+  box.checked=!!visitor
+  box.onchange=()=>{
+    try {
+      if (box.checked) {
+        const id=crypto.randomUUID()
+        localStorage.setItem(storageKey,JSON.stringify({id,until:Date.now()+30*86400000}))
+        visitor=id
+        track('optin')
+      } else {
+        visitor=undefined
+        localStorage.removeItem(storageKey)
+      }
+    } catch { box.checked=false; visitor=undefined }
+  }
+  const copy=document.createElement('span')
+  const translate=()=>{ copy.textContent=t('Разрешить учитывать повторные визиты в этом браузере в течение 30 дней','Ushbu brauzerda 30 kun davomida takroriy tashriflarni hisoblashga ruxsat berish') }
+  translate()
+  label.append(box,copy)
+  root.after(label)
+  root.addEventListener('click', e=>{
+    if (e.target.closest('nav button')) translate()
+  })
+}
 render()
+root.addEventListener('click', e=>{
+  const el=e.target.closest('a,button,summary')
+  if (!el) return
+  if (el.matches('.call,.tg')) {
+    track(el.matches('.tg')?'tg':'call', [...root.querySelectorAll('.person')].indexOf(el.closest('.person'))+1)
+  } else if (el.matches('.save')) track('save')
+  else if (el.matches('.share')) track('share')
+  else if (el.matches('.catalog')) track(brand.mapUrl?'map':'catalog')
+  else if (el.matches('summary') && !el.parentElement.open) {
+    track('item',[...root.querySelectorAll('summary')].indexOf(el)+1)
+  }
+},true)
+const initTracking=()=>{ try { start() } catch {} }
+document.addEventListener('visibilitychange',initTracking)
+initTracking()
 
